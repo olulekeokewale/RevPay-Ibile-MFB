@@ -1,0 +1,334 @@
+﻿@{
+	var userFullNames = User.FindFirst(c => c.Type == ClaimTypes.GivenName)?.Value;
+	var userRole = User.FindFirst(c => c.Type == ClaimTypes.Dsa)?.Value;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<title>@ViewData["Title"] - RevpayIbileMFB</title>
+	<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport" />
+	<meta content="" name="description" />
+	<meta content="" name="author" />
+
+	<!-- ================== BEGIN BASE CSS STYLE ================== -->
+	<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+	<link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />
+	<link href="../assets/plugins/jquery-ui/jquery-ui.min.css" rel="stylesheet" />
+	<link href="../assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+	<link href="../assets/plugins/font-awesome/css/all.min.css" rel="stylesheet" />
+	<link href="../assets/plugins/animate/animate.min.css" rel="stylesheet" />
+	<link href="../assets/css/default/style.min.css" rel="stylesheet" />
+	<link href="../assets/css/default/style-responsive.min.css" rel="stylesheet" />
+	<link href="../assets/css/default/theme/default.css" rel="stylesheet" id="theme" />
+	<!-- ================== END BASE CSS STYLE ================== -->
+	<!-- ================== BEGIN PAGE LEVEL STYLE ================== -->
+	<link href="../assets/plugins/DataTables/media/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+	<link href="../assets/plugins/DataTables/extensions/Responsive/css/responsive.bootstrap.min.css" rel="stylesheet" />
+	<link href="../assets/plugins/DataTables/media/css/jquery.dataTables.min.css" rel="stylesheet" />
+	<!-- ================== END PAGE LEVEL STYLE ================== -->
+	<!-- ================== BEGIN PAGE LEVEL CSS STYLE ================== -->
+	<link href="../assets/plugins/jquery-jvectormap/jquery-jvectormap.css" rel="stylesheet" />
+	<link href="../assets/plugins/bootstrap-calendar/css/bootstrap_calendar.css" rel="stylesheet" />
+	<link href="../assets/plugins/gritter/css/jquery.gritter.css" rel="stylesheet" />
+	<link href="../assets/plugins/nvd3/build/nv.d3.css" rel="stylesheet" />
+
+	<link href="../assets/plugins/bootstrap-datepicker/css/bootstrap-datepicker.css" rel="stylesheet" />
+	<link href="../assets/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.css" rel="stylesheet" />
+	<link href="../assets/plugins/ionRangeSlider/css/ion.rangeSlider.css" rel="stylesheet" />
+	<link href="../assets/plugins/ionRangeSlider/css/ion.rangeSlider.skinNice.css" rel="stylesheet" />
+	<link href="../assets/plugins/bootstrap-colorpicker/css/bootstrap-colorpicker.min.css" rel="stylesheet" />
+	<link href="../assets/plugins/bootstrap-timepicker/css/bootstrap-timepicker.min.css" rel="stylesheet" />
+	<link href="../assets/plugins/password-indicator/css/password-indicator.css" rel="stylesheet" />
+	<link href="../assets/plugins/bootstrap-combobox/css/bootstrap-combobox.css" rel="stylesheet" />
+	<link href="../assets/plugins/bootstrap-select/bootstrap-select.min.css" rel="stylesheet" />
+	<link href="../assets/plugins/bootstrap-tagsinput/bootstrap-tagsinput.css" rel="stylesheet" />
+	<link href="../assets/plugins/jquery-tag-it/css/jquery.tagit.css" rel="stylesheet" />
+	<link href="../assets/plugins/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+	<link href="../assets/plugins/select2/dist/css/select2.min.css" rel="stylesheet" />
+	<link href="../assets/plugins/bootstrap-eonasdan-datetimepicker/build/css/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+	<link href="../assets/plugins/bootstrap-colorpalette/css/bootstrap-colorpalette.css" rel="stylesheet" />
+	<link href="../assets/plugins/jquery-simplecolorpicker/jquery.simplecolorpicker.css" rel="stylesheet" />
+	<link href="../assets/plugins/jquery-simplecolorpicker/jquery.simplecolorpicker-fontawesome.css" rel="stylesheet" />
+	<link href="../assets/plugins/jquery-simplecolorpicker/jquery.simplecolorpicker-glyphicons.css" rel="stylesheet" />
+
+	<link href="../assets/plugins/parsley/src/parsley.css" rel="stylesheet" />
+	<link href="../assets/plugins/bootstrap-sweetalert/sweetalert.css" rel="stylesheet" />
+	<link href="../assets/plugins/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+    <link href="~/css/SignalR.css" rel="stylesheet" />
+	<!-- ================== END PAGE LEVEL CSS STYLE ================== -->
+	<!-- ================== BEGIN BASE JS ================== -->
+	@* <script src="../assets/plugins/pace/pace.min.js"></script> *@
+	<!-- ================== END BASE JS ================== -->
+</head>
+<body style="background-image:linear-gradient(rgb(1 3 12 / 8%), rgb(6 1 5 / 8%)), url(../img/page-title-shape.jpg)" class="  pace-done">
+
+	<div id="page-container" class="fade page-sidebar-fixed page-header-fixed">
+		
+		<!-- begin #header -->
+		<div id="header" class="header navbar-default">
+			<!-- begin navbar-header -->
+			<div class="navbar-header">
+				<img style="width: 50px; height: 50px; margin-top:10px; margin-bottom:10px; margin-left:10px;" src="/img/ibile-microfinance-bank-nigeria-retina-logo1.png">
+				<button type="button" class="navbar-toggle" data-click="sidebar-toggled">
+					<span class="icon-bar"></span>
+					<span class="icon-bar"></span>
+					<span class="icon-bar"></span>
+				</button>
+			</div>
+			<!-- end navbar-header -->
+			<!-- begin header-nav -->
+			<ul class="navbar-nav navbar-right">
+				
+				<li>
+					<div id="signalDashboard" title="Network Signal">
+					@* 	<span id="signalLabel" class="signal-label">Waiting for signal...</span> *@
+						<div id="signalBars" class="signal-bars"></div>
+					</div>
+				</li>
+				<li>
+					<form class="navbar-form">
+						<div class="form-group">
+							<input type="text" class="form-control" placeholder="Enter keyword" />
+							<button type="submit" class="btn btn-search"><i class="fa fa-search"></i></button>
+						</div>
+					</form>
+				</li>
+				<li class="dropdown navbar-user">
+					<a href="" class="dropdown-toggle" data-toggle="dropdown">
+						<img src="../assets/img/user/Rufai.jpg" alt="" />
+						<span class="d-none d-md-inline">@userFullNames</span> <b class="caret"></b>
+					</a>
+					<div class="dropdown-menu dropdown-menu-right">
+						<a href="javascript:;" class="dropdown-item">Edit Profile</a>
+						<a href="javascript:;" class="dropdown-item">Setting</a>
+						<div class="dropdown-divider"></div>
+						<a href="/logout" class="dropdown-item">Log Out</a>
+					</div>
+				</li>
+			</ul>
+			<!-- end header navigation right -->
+		</div>
+		<!-- end #header -->
+		<!-- begin #sidebar -->
+		<div id="sidebar" class="sidebar">
+			<!-- begin sidebar scrollbar -->
+			<div data-scrollbar="true" data-height="100%">
+				<!-- begin sidebar user -->
+				<ul class="nav">
+					<li class="nav-profile">
+						<a href="javascript:;" data-toggle="nav-profile">
+							<div class="cover with-shadow"></div>
+							<div class="image">
+								<img src="../assets/img/user/Rufai.jpg" alt="" />
+							</div>
+							<div class="info">
+								@userFullNames
+								<small>@userRole</small>
+							</div>
+						</a>
+					</li>
+					<li>
+					</li>
+				</ul>
+				<!-- end sidebar user -->
+				<!-- begin sidebar nav -->
+				<ul class="nav">
+					<li>
+						<a href="/newbill">
+							<i class="fa fa-hdd"></i>
+							<span>New Bill</span>
+						</a>
+					</li>
+					<li>
+						<a href="/validatebill">
+							<i class="fa fa-cubes"></i>
+							<span>Validate Bill</span>
+						</a>
+					</li>
+					<li>
+						<a href="/billlist">
+							<i class="fab fa-simplybuilt"></i>
+							<span>View Bills</span>
+						</a>
+					</li>
+					<li>
+						<a href="/transactions">
+							<i class="fa fa-table"></i>
+							<span>Transactions</span>
+						</a>
+					</li>
+
+					<li class="has-sub">
+						<a href="#">
+							<b class="caret"></b>
+							<i class="fa fa-gift"></i>
+							<span>Sweeps</span>
+						</a>
+						<ul class="sub-menu">
+							<li><a href="/sweeprpt">Sweep Report</a></li>
+							<li><a href="/supsweepin">Intra-Bank</a></li>
+							<li><a href="/supsweepout">Inter Bank</a></li>
+						</ul>
+					</li>
+
+					<li>
+						<a href="/reports">
+							<i class="fa fa-th-large"></i>
+							<span>Report</span>
+						</a>
+					</li>
+
+
+
+
+
+					<!-- begin sidebar minify button -->
+					<li><a href="javascript:;" class="sidebar-minify-btn" data-click="sidebar-minify"><i class="fa fa-angle-double-left"></i></a></li>
+					<!-- end sidebar minify button -->
+				</ul>
+				<!-- end sidebar nav -->
+			</div>
+			<!-- end sidebar scrollbar -->
+		</div>
+		<div class="sidebar-bg"></div>
+		
+		<!-- end #sidebar -->
+		@RenderBody()
+
+	</div>
+	<!-- ================== BEGIN BASE JS ================== -->
+	<script src="../assets/plugins/jquery/jquery-3.6.0.min.js"></script>
+	<script src="../assets/plugins/jquery-ui/jquery-ui.min.js"></script>
+	<script src="../assets/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+	<!--[if lt IE 9]>
+		<script src="../assets/crossbrowserjs/html5shiv.js"></script>
+		<script src="../assets/crossbrowserjs/respond.min.js"></script>
+		<script src="../assets/crossbrowserjs/excanvas.min.js"></script>
+	<![endif]-->
+	<script src="../assets/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+	<script src="../assets/plugins/js-cookie/js.cookie.js"></script>
+	<script src="../assets/js/theme/default.min.js"></script>
+	<script src="../assets/js/apps.min.js"></script>
+	<!-- ================== END BASE JS ================== -->
+	<!-- ================== BEGIN PAGE LEVEL JS ================== -->
+	<script src="../assets/plugins/DataTables/media/js/jquery.dataTables.js"></script>
+	<script src="../assets/plugins/DataTables/media/js/dataTables.bootstrap.min.js"></script>
+	<script src="../assets/plugins/DataTables/extensions/Responsive/js/dataTables.responsive.min.js"></script>
+	<script src="../assets/plugins/datatables/media/js/datatables.buttons.min.js"></script>
+	<script src="../assets/plugins/datatables/media/js/buttons.html5.min.js"></script>
+	<script src="../assets/plugins/datatables/media/js/buttons.print.min.js"></script>
+	<script src="../assets/plugins/datatables/media/js/jszip.min.js"></script>
+	<script src="../assets/plugins/datatables/media/js/pdfmake.min.js"></script>
+	<script src="../assets/plugins/datatables/media/js/vfs_fonts.js"></script>
+
+	<!-- ================== END PAGE LEVEL JS ================== -->
+	<!-- ================== BEGIN PAGE LEVEL JS ================== -->
+	<script src="../assets/plugins/d3/d3.min.js"></script>
+	<script src="../assets/plugins/nvd3/build/nv.d3.js"></script>
+	<script src="../assets/plugins/jquery-jvectormap/jquery-jvectormap.min.js"></script>
+	<script src="../assets/plugins/jquery-jvectormap/jquery-jvectormap-world-merc-en.js"></script>
+	<script src="../assets/plugins/bootstrap-calendar/js/bootstrap_calendar.min.js"></script>
+	<script src="../assets/plugins/gritter/js/jquery.gritter.js"></script>
+	<script src="../assets/js/demo/dashboard-v2.min.js"></script>
+
+	<script src="../assets/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
+	<script src="../assets/plugins/ionRangeSlider/js/ion-rangeSlider/ion.rangeSlider.min.js"></script>
+	<script src="../assets/plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.min.js"></script>
+	<script src="../assets/plugins/masked-input/masked-input.min.js"></script>
+	<script src="../assets/plugins/bootstrap-timepicker/js/bootstrap-timepicker.min.js"></script>
+	<script src="../assets/plugins/password-indicator/js/password-indicator.js"></script>
+	<script src="../assets/plugins/bootstrap-combobox/js/bootstrap-combobox.js"></script>
+	<script src="../assets/plugins/bootstrap-select/bootstrap-select.min.js"></script>
+	<script src="../assets/plugins/bootstrap-tagsinput/bootstrap-tagsinput.min.js"></script>
+	<script src="../assets/plugins/bootstrap-tagsinput/bootstrap-tagsinput-typeahead.js"></script>
+	<script src="../assets/plugins/jquery-tag-it/js/tag-it.min.js"></script>
+	<script src="../assets/plugins/bootstrap-daterangepicker/moment.js"></script>
+	<script src="../assets/plugins/bootstrap-daterangepicker/daterangepicker.js"></script>
+	<script src="../assets/plugins/select2/dist/js/select2.min.js"></script>
+	<script src="../assets/plugins/bootstrap-eonasdan-datetimepicker/build/js/bootstrap-datetimepicker.min.js"></script>
+	<script src="../assets/plugins/bootstrap-show-password/bootstrap-show-password.js"></script>
+	<script src="../assets/plugins/bootstrap-colorpalette/js/bootstrap-colorpalette.js"></script>
+	<script src="../assets/plugins/jquery-simplecolorpicker/jquery.simplecolorpicker.js"></script>
+	<script src="../assets/plugins/parsley/dist/parsley.min.js"></script>
+	<script src="../assets/plugins/clipboard/clipboard.min.js"></script>
+	<script src="../assets/js/demo/form-plugins.demo.min.js"></script>
+	<script src="../assets/plugins/bootstrap-sweetalert/sweetalert.min.js"></script>
+
+
+
+	<!-- ================== END PAGE LEVEL JS ================== -->
+	<!-- Choose ONE SweetAlert implementation -->
+	<script src="../assets/plugins/sweetalert2/sweetalert2.all.min.js"></script> 
+
+	<!-- App Initialization -->
+@* 	<script src="../assets/js/theme/default.min.js"></script> *@
+	<script src="../assets/js/apps.min.js"></script>
+	<!-- Add SignalR -->
+	<script src="../signalr/signalr.min.js"></script>
+	<!-- Single document.ready handler -->
+	<script>
+		$(document).ready(function() {
+			App.init();
+			//DashboardV2.init();
+			//FormPlugins.init();
+			//TableManageDefault.init();
+
+			//Session checking
+			setInterval(function() {
+				fetch('/check').then(response => {
+					if (!response.ok) window.location.href = '/';
+				});
+			}, 60000);
+
+			// Global button click prevention
+			$(document).on('click', 'button', function(e) {
+				const $btn = $(this);
+				if ($btn.data('clicked')) {
+					e.preventDefault();
+					e.stopImmediatePropagation();
+					return false;
+				}
+				$btn.data('clicked', true);
+				setTimeout(() => $btn.removeData('clicked'), 1000);
+			});
+
+				// Build connection
+			const connection = new signalR.HubConnectionBuilder()
+			.withUrl("/networkHub")
+			.withAutomaticReconnect()
+			.build();
+
+		connection.on("ReceiveSignalUpdate", function(report) {
+			const internet = report.internetAvailable;
+			const strength = report.signal?.strength ?? 0; // 0–5 scale
+			const ip = report.localIp ?? "Unknown";
+
+			// // Update label
+			// $("#signalLabel")
+			// 	.text(`Internet: ${internet ? "Online" : "Offline"}`)
+			// 	.removeClass("signal-online signal-offline")
+			// 	.addClass(internet ? "signal-online" : "signal-offline");
+
+			// Update signal bars
+			const barsContainer = $("#signalBars");
+			barsContainer.empty();
+			for (let i = 1; i <= 5; i++) {
+				const bar = $("<div>").addClass("bar");
+				if (i <= strength) bar.addClass("active");
+				barsContainer.append(bar);
+			}
+			$("#signalDashboard").attr("title", "Current signal strength: " + strength + "%");
+		});
+
+		connection.start()
+			.then(() => console.log("Connected to SignalR Hub!"))
+			.catch(err => console.error("SignalR connection error:", err));
+		});
+	</script>
+	 
+	@RenderSection("Scripts", required: false)
+</body>
+</html>

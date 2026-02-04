@@ -1,0 +1,191 @@
+﻿@{
+    @model AccountViewModel
+    ViewData["Title"] = "View Account";
+    Layout = "_MenuLayout";
+}
+
+<!-- begin #page-container -->
+<!-- begin #content -->
+<div id="content" class="content mt-4">
+    <!-- begin breadcrumb -->
+    <ol class="breadcrumb pull-right">
+        <li class="breadcrumb-item"><a href="/admin">Home</a></li>
+        <li class="breadcrumb-item active">Account</li>
+    </ol>
+    <!-- end breadcrumb -->
+    <!-- begin row -->
+    <div class="row mt-5">
+        <div class="col-lg-2"></div>
+        <div class="col-lg-8">
+            <!-- begin panel -->
+            <div class="panel panel-inverse" data-sortable-id="form-stuff-1">
+                <!-- begin panel-heading -->
+                <div class="panel-heading">
+                    <div class="panel-heading-btn">
+                    </div>
+                    <h4 class="panel-title">Account</h4>
+                </div>
+                <!-- end panel-heading -->
+                <!-- begin panel-body -->
+                <div class="panel-body">
+                    <form id="validate-account">
+                        @Html.HiddenFor(m => m.Id)
+						@Html.HiddenFor(m => m.RequestToken)
+                        <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3" style="text-align:right;">Account Name</label>
+                            <div class="col-md-9">
+                                <input type="text" class="form-control m-b-5" placeholder="Input Account Name" asp-for="AccountName" id="accountName"   />
+                            </div>
+                        </div>
+                        <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3" style="text-align:right;">Account Number</label>
+                            <div class="col-md-9">
+                                <input type="text" class="form-control m-b-5" placeholder="Input Account Number"  asp-for="AccountNo" id="accountNo"  />
+                            </div>
+                        </div>
+                        <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3" style="text-align:right;">Description</label>
+                            <div class="col-md-9">
+                                <input type="text" class="form-control m-b-5" placeholder="Input Description" asp-for="Description" id="description"  />
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="row" id="demo" style="display:block">
+                            <div class="form-group row m-b-0">
+
+
+                                <div class="col-md-9 col-sm-8">
+                                    <button type="button" class="btn btn-primary ml-2" id="btnUpdateAccount"> <i class="fas fa-edit"></i>  Update Account</button> 
+                                    <button type="button" class="btn btn-info"><i class="fas fa-arrow-left"></i><a href="/accounts" style=" color:#fff; text-decoration:none;">Go Back</a></button>
+                                </div>
+
+
+
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <!-- end panel-body -->
+
+            </div>
+            <!-- end panel -->
+        </div>
+        <div class="col-lg-2"></div>
+
+    </div>
+    <!-- end row -->
+</div>
+<!-- end #content -->
+<!-- begin scroll to top btn -->
+<a href="javascript:;" class="btn btn-icon btn-circle btn-success btn-scroll-to-top fade" data-click="scroll-top"><i class="fa fa-angle-up"></i></a>
+<!-- end scroll to top btn -->
+<!-- end page container -->
+
+
+ <script src="../assets/plugins/jquery/jquery-3.6.0.min.js"></script>
+@*<script src="../assets/plugins/jquery-validation/jquery.validate.min.js"></script>
+
+ <script src="../assets/plugins/jquery/jquery-3.6.0.min.js"></script>
+<script src="../assets/plugins/jquery-validation/jquery.validate.min.js"></script> *@ 
+
+<script type="text/javascript">
+	var response = {
+		Status: '',
+		StatusMessage: ''
+
+	};
+
+	var submitAccount = async function (accountId, accountName, accountNo, description, token) {
+
+	
+		var jsonData = {
+			"RequestToken": token,
+			"AccountName": accountName,
+			"AccountNo": accountNo,
+			"Description": description,
+			"Id": accountId, 
+		};
+		jsonData = JSON.stringify(jsonData);
+
+		try {
+			const result = await $.ajax({
+				url: '/updateaccount',
+				type: 'POST',
+				data: jsonData,
+				contentType: 'application/json',
+				accept: 'application/json'
+			});
+
+			if (result.success == true) {
+				response.Status = 'Success';
+				response.StatusMessage = result.message;
+			} else {
+
+				response.Status = 'Failed';
+				response.StatusMessage = result.message;
+			}
+		} catch (error) {
+			console.log('Error:', error.statusText);
+			response.Status = 'Failed';
+			response.StatusMessage = error.statusText;
+		}
+
+		return response;
+
+
+	}
+	
+
+	$(function () {
+	 	$('#btnUpdateAccount').click(function (e) {
+			e.preventDefault();
+			//$("#frmAddUser").validate();
+		 
+				Swal.fire({
+					title: "Update Account",
+					text: "Do you want to update this account? Please, confirm you want to continue?",
+					icon: "warning", // Changed from type to icon
+					showCancelButton: true,
+					confirmButtonText: "Yes, Continue!",
+					cancelButtonText: "No, please cancel!",
+				}).then(async (result) => {
+					if (result.isConfirmed) {
+						 
+						var accountId = $('#Id').val();
+						var accountName = $('#accountName').val();
+						var description = $('#description').val();
+						var accountNo = $('#accountNo').val();
+						var token = $('#RequestToken').val();
+
+
+						try {
+
+							const status = await submitAccount(accountId, accountName, accountNo, description, token);
+							if (status.Status === 'Success') {
+								Swal.fire("Update Account", status.StatusMessage, "success");
+								const transUrl = '/accounts';
+
+								setTimeout(() => {
+									window.location.replace(transUrl);
+								}, 5000); // Adjust the timeout as needed
+							} else {
+								Swal.fire("Update Account", status.StatusMessage, "error");
+							}
+						} catch (error) {
+							console.log('Error:', error);
+							Swal.fire("Error", "An unexpected error occurred while updating the account.", "error");
+						}
+					} else {
+						// User clicked "No, please cancel!"
+						Swal.fire("Cancelled", "Account  Update cancelled", "info");
+					}
+				});
+		 
+
+		});
+
+
+
+	});
+
+</script>

@@ -1,0 +1,53 @@
+﻿@{
+    @model LoginViewModel
+    ViewData["Title"] = "Sign-In Page";
+}
+
+<style>
+    .btn-primary {
+        /*background-color: #007bff;*/
+        border: none;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+        .btn-primary:hover {
+            /*background-color: #f59c1a;  Darker blue on hover */
+            transform: scale(1.05); /* Slightly enlarge the button */
+        }
+</style>
+
+<div class="login">
+    <form id="form-login" action="/signin" method="post">
+
+        <div style="margin-bottom:30px;">
+            <img style="width: 80px; height: 100px; margin-left: 35%;" src="/img/ibile-microfinance-bank-nigeria-retina-logo1.png">
+        </div>
+        <div asp-validation-summary="All" class="text-danger"></div>
+        
+        <div class="inputBox">
+            <input type="text" placeholder="Username(Email Address)" autocomplete="off" name="UserName" id="UserName" />
+            <i class="fa-regular fa-user"></i>
+        </div>
+        <div class="inputBox">
+            <input type="password" placeholder="Password" autocomplete="off" name="Password" id="Password" />
+            <i class="fa-solid fa-lock"></i>
+        </div>
+@*         <label>
+            <input type="checkbox" name="RememberMe" id="RememberMe" />Keep me logged in
+        </label> *@
+        <div class="inputBox">
+            <input type="submit" class="btn btn-primary" value="Log in" />
+            <br />
+            <hr />
+            @*<a href="/changepassword" >Forgot Password</a>*@
+        </div>
+        <label><a href="/changepasswordrequest" style="color: black; text-decoration:none;">Forgot Password</a></label>
+    </form>
+    @*<h4>OR</h4>
+    <div class="fingerprint">
+    <div class="fingerprintBox">
+    <img src="fingerprint.png" />
+    </div>
+    <p>Login with fingerprint</p>
+    </div>*@
+</div>

@@ -1,0 +1,79 @@
+@{
+	ViewData["Title"] = "Landing Page";
+	Layout = "_MenuLayout";
+}
+
+
+<!-- begin #page-container -->
+@*<div id="page-container" class="fade page-sidebar-fixed page-header-fixed pt-1">*@
+
+	<!-- begin #content -->
+	<div id="content" class="content">
+		<!-- begin row -->
+		<div class="row mt-5">
+			<!-- begin col-3 -->
+			<div class="col-lg-6 col-md-6">
+			<a style="text-decoration:none" href="/validatebill">
+					<div class="widget widget-stats bg-gradient-teal">
+						<div class="stats-icon stats-icon-lg"><i class="fa fa-money-bill-alt fa-fw"></i></div>
+						<div class="stats-content mt-5 mb-5">
+							<div class="stats-title"></div>
+							<div class="stats-number">Validate Payment Reference</div>
+							<div class="stats-desc"></div>
+						</div>
+					</div>
+				</a>
+			</div>
+			<!-- end col-3 -->
+			<!-- begin col-3 -->
+			<div class="col-lg-6 col-md-6">
+			<a style="text-decoration:none" href="/newbill">
+					<div class="widget widget-stats bg-gradient-blue">
+						<div class="stats-icon stats-icon-lg"><i class="fa fa-credit-card fa-fw"></i></div>
+						<div class="stats-content mt-5 mb-5">
+							<div class="stats-title"></div>
+							<div class="stats-number">Generate Payment Reference</div>
+							<div class="stats-desc"></div>
+						</div>
+					</div>
+				</a>
+			</div>
+			<!-- end col-3 -->
+			<!-- begin col-3 -->
+		@* 	<div class="col-lg-4 col-md-6">
+				<a style="text-decoration:none" href="/home/SweepTransfer">
+					<div class="widget widget-stats bg-gradient-purple">
+						<div class="stats-icon stats-icon-lg"><i class="fa fa-archive fa-fw"></i></div>
+						<div class="stats-content mt-5 mb-5">
+							<div class="stats-title"></div>
+							<div class="stats-number">Sweep / Transfer</div>
+							<div class="stats-desc"></div>
+						</div>
+					</div>
+				</a>
+			</div> *@
+			<!-- end col-3 -->
+			<!-- begin col-3 -->
+			@*<div class="col-lg-3 col-md-6">
+			<div class="widget widget-stats bg-gradient-black">
+			<div class="stats-icon stats-icon-lg"><i class="fa fa-comment-alt fa-fw"></i></div>
+			<div class="stats-content">
+			<div class="stats-title">NEW COMMENTS</div>
+			<div class="stats-number">3,988</div>
+			<div class="stats-progress progress">
+			<div class="progress-bar" style="width: 54.9%;"></div>
+			</div>
+			<div class="stats-desc">Better than last week (54.9%)</div>
+			</div>
+			</div>
+			</div>*@
+			<!-- end col-3 -->
+		</div>
+		<!-- end row -->
+	</div>
+	<!-- end #content -->
+	<!-- begin scroll to top btn -->
+	<a href="javascript:;" class="btn btn-icon btn-circle btn-success btn-scroll-to-top fade" data-click="scroll-top"><i class="fa fa-angle-up"></i></a>
+	<!-- end scroll to top btn -->
+@*</div>*@
+<!-- end page container -->

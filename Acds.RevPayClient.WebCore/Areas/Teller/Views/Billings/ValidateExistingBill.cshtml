@@ -1,0 +1,224 @@
+﻿@{
+	ViewData["Title"] = "Validate Payment";
+	Layout = "_MenuLayout";
+}
+
+<!-- begin #page-container -->
+@*<div id="page-container" class="fade page-sidebar-fixed page-header-fixed pt-1">*@
+
+	<!-- begin #content -->
+<div id="content" class="content mt-4">
+		<!-- begin breadcrumb -->
+		<ol class="breadcrumb pull-right">
+		<li class="breadcrumb-item"><a href="/teller">Home</a></li>
+			<li class="breadcrumb-item active">Validate Bill</li>
+		</ol>
+		<!-- end breadcrumb -->
+		<!-- begin row -->
+		<div class="row mt-5">
+			<div class="col-lg-2"></div>
+			<div class="col-lg-8">
+				<!-- begin panel -->
+				<div class="panel panel-inverse" data-sortable-id="form-stuff-1">
+					<!-- begin panel-heading -->	
+					<div class="panel-heading">
+						<div class="panel-heading-btn">
+							@*<a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-default" data-click="panel-expand"><i class="fa fa-expand"></i></a>
+							<a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-success" data-click="panel-reload"><i class="fa fa-redo"></i></a>
+							<a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-warning" data-click="panel-collapse"><i class="fa fa-minus"></i></a>
+							<a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-danger" data-click="panel-remove"><i class="fa fa-times"></i></a>*@
+						</div>
+						<h4 class="panel-title">Validate Bill</h4>
+					</div>
+					<!-- end panel-heading -->
+					<!-- begin panel-body -->
+					<div class="panel-body">
+						<div class="alert alert-secondary">
+							Validate Bill Reference, CBS Invoice Number, MVAA, LUC Bank Payment Code, LWC Bill Reference and Webguid
+						</div>
+						<form id="validateBill">
+							<div class="form-group row m-b-15">
+								<label class="col-form-label col-md-3" style="text-align:right;">Bill Reference</label>
+								<div class="col-md-9">
+									<input type="text" class="form-control m-b-5" placeholder="Enter Valid Payment/Bill Reference" id="billReferenceNo" name="BillReferenceNo" />
+									@*<small class="f-s-12 text-grey-darker">We'll never share your email with anyone else.</small>*@
+								</div>
+							</div>
+							<div class="form-group row m-b-15">
+								<label class="col-form-label col-md-3" style="text-align:right;">Currency</label>
+								<div class="col-md-9">
+									<input type="text" class="form-control m-b-5" placeholder="" value="NGN" disabled id="currency" name="currency" />
+								</div>
+							</div>
+							<div class="form-group row m-b-15">
+								<label class="col-form-label col-md-3" style="text-align:right;">Bill Type</label>
+								<div class="col-md-9">
+									<select class="form-control" id="billType" name="billType">
+										<option>WEBGUID</option>
+										<option>CBS</option>
+										<option>LWC</option>
+										<option>LUC</option>
+										<option>MVAA</option>
+										<option>HARMONIZED</option>
+									</select>
+								</div>
+							</div>
+							<div class="form-group row m-b-0">
+								<label class="col-md-3 col-sm-4 col-form-label">&nbsp;</label>
+								<div class="col-md-9 col-sm-8">
+									<button type="button" class="btn btn-primary" id="btnValidateReference">Validate Reference</button>
+								</div>
+
+								<div class="col-md-12">
+								<div class="panel panel-inverse mt-5" data-sortable-id="form-stuff-3" id="response" style="display:none">
+									<!-- begin panel-body -->
+									<div class="panel-body p-t-10" id="statusMessage" style="text-align: center; color:red; font-weight:800;">
+											<div class="col-md-12">
+												Bummer!!!  Reference does not exist. Kindly reconfirm reference or Check Bill type
+											</div>
+									</div>
+									<!-- end panel-body -->
+								</div>
+							</div>
+							
+							</div>
+						</form>
+					</div>
+					<!-- end panel-body -->
+
+				</div>
+				<!-- end panel -->
+			</div>
+			<div class="col-lg-2"></div>
+
+		</div>
+		<!-- end row -->
+	</div>
+	<!-- end #content -->
+	<!-- begin scroll to top btn -->
+	<a href="javascript:;" class="btn btn-icon btn-circle btn-success btn-scroll-to-top fade" data-click="scroll-top"><i class="fa fa-angle-up"></i></a>
+	<!-- end scroll to top btn -->
+@*</div>*@
+<!-- end page container -->
+
+
+<script src="../assets/plugins/jquery/jquery-3.6.0.min.js"></script>
+
+<script type="text/javascript">
+
+	const apiUrl = '/EbsRcm/GetBillTypes';
+
+	function populateBillTypes() {
+		fetch(apiUrl, {
+			method: 'GET'
+		})
+			.then(response => {
+				//console.log('Response status:', response.status);
+				//	console.log('Response headers:', response.headers);
+				if (!response.ok) {
+					throw new Error('Network response was not ok: ' + response.statusText);
+				}
+				return response.json();
+			})
+			.then(data => {
+				console.log('API response data:', data);
+				const billTypeSelect = document.getElementById('billType');
+				billTypeSelect.innerHTML = ''; // Clear existing options
+
+				for (let i = 0; i < data.length; i++) {
+					const option = document.createElement('option');
+					// option.value = data[i].id;  // Use a unique identifier from the API response
+					option.textContent = data[i].type;  // Use a meaningful text from the API response
+					billTypeSelect.appendChild(option);
+				}
+
+
+				console.log('Bill types loaded successfully!');
+			})
+			.catch(error => {
+				console.error('There was a problem with the fetch operation:', error);
+				Swal.fire("Bill Generation", 'Error fetching bill types. Please try again later. ' + error, "error");
+			});
+	}
+
+	$(function () {
+		populateBillTypes();
+		$('#btnValidateReference').click(function (e) {
+			e.preventDefault();
+			var billRefNo = $('#billReferenceNo').val();
+			var billType = $('#billType').val();
+			var currency = $('#currency').val();
+
+
+
+			if (billRefNo == '' || billRefNo == null) {
+				$('#response').show();
+				return;
+			}
+
+			var jsonData = {
+				"BillReferenceNo": billRefNo,
+				"Currency": currency,
+				"Type": billType
+			};
+			Swal.fire({
+				icon: 'info',
+				title: 'Please wait...',
+				allowEscapeKey: false,
+				allowOutsideClick: false,
+				showConfirmButton: false,
+				willOpen: () => {
+					Swal.showLoading();
+				},
+			});
+			fetch('/postbill', {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+					'Accept': 'application/json'
+				},
+				body: JSON.stringify(jsonData)
+			})
+				.then(response => {
+					if (!response.ok) {
+						throw new Error('Network response was not ok: ' + response.statusText);
+					}
+					return response.json();
+				})
+				.then(data => {
+					//console.log(data);
+					if (data.status == "Success") {
+						Swal.fire("Bill Validation", "Bill found...", "success");
+						const billGenUrl = '/confirmbill'
+						const apiUrl = `${billGenUrl}?billRefNo=${billRefNo}`;
+						setTimeout(() => {
+							window.location.replace(apiUrl);
+						}, 1000); // Adjust the timeout as needed
+
+					 
+
+
+					}
+					else {
+						$('#response').show();
+						$('#statusMessage').html(data.statusMessage);
+
+						Swal.fire("Bill Validation", data.statusMessage, "info");
+						//statusMessage
+					}
+				})
+				.catch(error => {
+
+					$('#response').show();
+					$('#statusMessage').html('Validating Payer Failed. Please try again later. ' + error);
+					Swal.fire("Bill Validation", 'Validating Payer Failed. Please try again later. ' + error, "error");
+				});
+
+		});
+
+
+	});
+
+</script>
+
+

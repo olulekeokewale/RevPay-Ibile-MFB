@@ -1,0 +1,324 @@
+﻿@{
+    @model BillViewModel
+    ViewData["Title"] = "Confirm Bill";
+    Layout = "_MenuLayout";
+}
+
+<!-- begin #page-container -->
+@*<div id="page-container" class="fade page-sidebar-fixed page-header-fixed pt-1">*@
+
+<!-- begin #content -->
+<div id="content" class="content mt-4">
+    <!-- begin breadcrumb -->
+    <ol class="breadcrumb pull-right">
+        <li class="breadcrumb-item"><a href="/teller">Home</a></li>
+        <li class="breadcrumb-item active">Confirm Bill</li>
+    </ol>
+    <!-- end breadcrumb -->
+    <!-- begin row -->
+    <div class="row mt-5">
+        <div class="col-lg-2"></div>
+        <div class="col-lg-8">
+            <!-- begin panel -->
+            <div class="panel panel-inverse" data-sortable-id="form-stuff-1">
+                <!-- begin panel-heading -->
+                <div class="panel-heading">
+                    <div class="panel-heading-btn">
+                    </div>
+                    <h4 class="panel-title">Confirm Bill for Collection <small class="f-s-12 text-white"></small></h4>
+                </div>
+                <!-- end panel-heading -->
+                <!-- begin panel-body -->
+                <div class="panel-body">
+
+                    <form id="form-bill-detail">
+                        @Html.HiddenFor(m=>m.RequestToken)
+                        <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3" style="text-align:right;">Pid</label>
+                            <div class="col-md-9">
+                                <input class="form-control m-b-5" asp-for="PayerId" id="payerID" disabled />
+                            </div>
+                        </div>
+                        <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3" style="text-align:right;">Payer Name</label>
+                            <div class="col-md-9">
+                                <input class="form-control m-b-5" asp-for="PayerName" id="payerName" disabled />
+                            </div>
+                        </div>
+
+                        @* With the search functionality being in the dropdown *@
+                        <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3" style="text-align:right;">Agency Code</label>
+                            <div class="col-md-9">
+                                <input class="form-control m-b-5" asp-for="AgencyCode" id="agencyCode" disabled />
+                            </div>
+                        </div>
+
+
+                        @* The search Functionality for Revenue Code *@
+                        <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3" style="text-align:right;">Revenue Code</label>
+                            <div class="col-md-9">
+                                <input class="form-control m-b-5" asp-for="RevenueCode" id="revenueCode" disabled />
+                            </div>
+                        </div>
+                        @* End of search functionality for Revenue Code *@
+
+
+
+                        <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3" style="text-align:right;">Amount</label>
+                            <div class="col-md-9">
+                                <input class="form-control m-b-5" asp-for="Amount" id="amount" disabled />
+                            </div>
+                        </div>
+                        <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3" style="text-align:right;">Applied Date</label>
+                            <div class="col-md-9">
+                                <input class="form-control m-b-5" asp-for="AppliedDate" id="appliedDate" disabled />
+                            </div>
+                        </div>
+                        <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3" style="text-align:right;">Bill Reference No</label>
+                            <div class="col-md-9">
+                                <input type="text" class="form-control m-b-5" asp-for="BillReferenceNo" id="billReferenceNo" disabled />
+                            </div>
+                        </div>
+                        <div class="form-group row m-b-15">
+                            @Html.HiddenFor(m => m.TransactionId, new { id = "transactionId" })
+                        </div>
+
+                        <div class="row" id="demo" style="display:block">
+                            <div class="form-group row m-b-0">
+
+                                <label class="col-md-3 col-sm-4 col-form-label">&nbsp;</label>
+                                <div class="col-md-9 col-sm-8">
+
+                                    @if (Model.ViewRights == 1)
+                                    {
+                                        if (Model.Authorized == 1)
+                                        {
+                                            if (Model.TransactionId < 1)
+                                            {
+                                                <button type="button" class="btn btn-primary" @*style="background:grey;"*@><a href="/collect?billRefNo=@Model.BillReferenceNo" style=" color:#fff; text-decoration:none;">Collect Payment</a></button>
+                                            }
+                                            else
+                                            {
+                                                if (Model.IsAuthorized == false && Model.IsCompleted == false)
+                                                {
+                                                    <button type="button" class="btn btn-primary" @*style="background:grey;"*@><a href="/collect?billRefNo=@Model.BillReferenceNo" style=" color:#fff; text-decoration:none;">Retry Payment</a></button>
+                                                }
+                                            }
+
+                                           
+                                        }
+                                        else
+                                        {
+                                            <div class="form-group row m-b-15">
+                                                You cannot collect for this bill. Account to Credit is missing.
+                                            </div>
+                                        }
+
+                                    }
+                                    @if (Model.ViewRights == 2)
+                                    {
+                                        if (Model.TransactionId > 0)
+                                        {
+                                            if (Model.Authorized == 1)
+                                            {
+                                                <button type="submit" class="btn btn-primary" id="btnSubmitAuth"><a style=" color:#fff; text-decoration:none;">Authorize Payment</a></button>
+
+                                            }
+                                            else
+                                            {
+                                                <div class="form-group row m-b-15">
+                                                    You cannot collect for this bill. Account to Credit is missing.
+                                                </div>
+                                            }
+                                        }
+
+                                    }
+                                    <button type="button" class="btn btn-primary"><a href="" style=" color:#fff; text-decoration:none;">Print</a></button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <!-- end panel-body -->
+
+            </div>
+            <!-- end panel -->
+        </div>
+        <div class="col-lg-2"></div>
+    </div>
+    <!-- end row -->
+</div>
+<!-- end #content -->
+<!-- begin scroll to top btn -->
+<a href="javascript:;" class="btn btn-icon btn-circle btn-success btn-scroll-to-top fade" data-click="scroll-top"><i class="fa fa-angle-up"></i></a>
+<!-- end scroll to top btn -->
+@*</div>*@
+<!-- end page container -->
+
+<script src="../assets/plugins/jquery/jquery-3.6.0.min.js"></script>
+
+<script type="text/javascript">
+
+    $(function () {
+
+        $('#btnValidateReference').click(function (e) {
+            e.preventDefault();
+            var billRefNo = $('#billReferenceNo').val();
+            var billType = $('#billType').val();
+            var currency = $('#currency').val();
+
+
+
+            if (billRefNo == '' || billRefNo == null) {
+                $('#response').show();
+                return;
+            }
+
+            var jsonData = {
+                "BillReferenceNo": billRefNo,
+                "Currency": currency,
+                "Type": billType
+            };
+
+            fetch('/validatebill', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(jsonData)
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok: ' + response.statusText);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log(data);
+                    if (data.status == "Success") {
+
+                        const billGenUrl = '/confirmbill'
+
+                        const apiUrl = `${billGenUrl}?billRefNo=${billRefNo}`;
+                        // similar behavior as an HTTP redirect
+                        window.location.replace(apiUrl);
+
+
+                    }
+                    else {
+                        $('#response').show();
+                        $('#statusMessage').html(data.statusMessage);
+                        //statusMessage
+                    }
+                })
+                .catch(error => {
+
+                    $('#response').show();
+                    $('#statusMessage').html('Validating Payer Failed.Please try again later.' + error);
+                });
+
+        });
+        $('#btnSubmitAuth').click(function (e) {
+            e.preventDefault();
+            console.log("Button clicked!");
+
+			var billRefNo = $('#billReferenceNo').val();
+			var transId = $('#transactionId').val();
+			var requestToken = $('#RequestToken').val();
+
+ 
+
+
+            if (billRefNo == '' || billRefNo == null) {
+            //	$('#response').show();
+                return;
+            }
+             Swal.fire({
+                title: "Authorize Transaction",
+                text: "You are about to authorize payment for this transaction! Please confirm!",
+                icon: "warning", // Changed from type to icon
+                showCancelButton: true,
+                confirmButtonText: "Yes, Continue!",
+                cancelButtonText: "No, please cancel!",
+            }).then(async (result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        icon: 'info',
+                        title: 'Please wait...',
+                        allowEscapeKey: false,
+                        allowOutsideClick: false,
+                        showConfirmButton: false,
+                        willOpen: () => {
+                            Swal.showLoading();
+                        },
+                    });
+
+                    try {
+                            var jsonData = {
+                                    "BillReferenceNo": billRefNo,
+                                    "TransactionId" : transId,
+                                    "RequestToken" : requestToken
+                                };
+                            
+                             fetch('/authtrxn', {
+                                            method: 'POST',
+                                            headers: {
+                                                'Content-Type': 'application/json',
+                                                'Accept': 'application/json'
+                                            },
+                                            body: JSON.stringify(jsonData)
+                                        })
+                                        .then(response => {
+                                            if (!response.ok) {
+                                                throw new Error('Network response was not ok: ' + response.statusText);
+                                            }
+                                            return response.json();
+                                        })
+                                        .then(data => {
+                                            console.log(data);
+                                            if (data.status == "Success") {
+
+                                                const billGenUrl = '/confirmbill'
+
+                                                const apiUrl = `${billGenUrl}?billRefNo=${billRefNo}`;
+                                                // similar behavior as an HTTP redirect
+                                                window.location.replace(apiUrl);
+                                            }
+                                            else {
+                                              Swal.fire("Error", data.statusMessage, "error");
+                                                //statusMessage
+                                            }
+                                        })
+                                        .catch(error => { 
+                                            
+                                             Swal.fire("Error", 'Transaction Authorization failed.' + error, "error");
+                                        });
+                    } 
+                    
+                    catch (error) {
+                        //console.error('Error:', error);
+                        Swal.fire("Error", "An unexpected error occurred while authorizing your transaction.", "error");
+                    }
+                } else {
+                    // User clicked "No, please cancel!"
+                    Swal.fire("Cancelled", "Transaction Authorization cancelled", "info");
+                }
+            });
+
+			
+
+        });
+
+
+    });
+
+</script>
+
+

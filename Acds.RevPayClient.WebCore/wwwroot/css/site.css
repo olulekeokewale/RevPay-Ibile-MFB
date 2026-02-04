@@ -1,0 +1,256 @@
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    background-image: linear-gradient(rgb(1 3 12 / 11%), rgb(6 1 5 / 16%)), url(../img/bg8.jpg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: 100% 100%;
+}
+
+.login {
+    position: relative;
+    width: 380px;
+    padding: 80px 50px 50px;
+    box-shadow: 15px 15px 20px rgba(0,0,0,0.1), -15px -15px 20px #67a35ebb;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+}
+
+    .login form {
+        position: relative;
+        width: 100%;
+    }
+
+        .login form h2 {
+            font-size: 2em;
+            margin-bottom: 30px;
+            line-height: 0.9em;
+        }
+
+            .login form h2 span {
+                font-weight: 300;
+                font-size: 0.65em;
+            }
+
+        .login form .inputBox {
+            position: relative;
+            display: flex;
+        }
+
+            .login form .inputBox input {
+                border: none;
+                outline: none;
+                background: transparent;
+                border-radius: 10px;
+                font-size: 1em;
+            }
+
+                .login form .inputBox input[type="text"],
+                .login form .inputBox input[type="password"] {
+                    width: 100%;
+                    padding: 15px 20px;
+                    padding-left: 40px;
+                    margin-bottom: 20px;
+                    box-shadow: inset 5px 5px 10px rgba(0,0,0,0.1), inset -5px -5px 10px #fff;
+                }
+
+            .login form .inputBox i {
+                position: absolute;
+                left: 20px;
+                top: 25%;
+            }
+
+        .login form label {
+            display: flex;
+            align-items: center;
+        }
+
+        .login form input[type="checkbox"] {
+            margin-right: 5px;
+        }
+
+        .login form .inputBox input[type="submit"] {
+            margin-top: 20px;
+            margin-bottom: 30px;
+            box-shadow: 5px 5px 10px rgba(0,0,0,0.1), -5px -5px 10px #fff;
+            width: 100%;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #fff;
+            background: green;
+        }
+
+            .login form .inputBox input[type="submit"]:focus {
+                box-shadow: inset 5px 5px 10px rgba(0,0,0,0.1), inset -5px -5px 10px #fff;
+            }
+
+    .login .fingerprint {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 15px;
+        cursor: pointer;
+    }
+
+        .login .fingerprint .fingerprintBox {
+            box-shadow: 5px 5px 10px rgba(0,0,0,0.1), -5px -5px 10px #fff;
+            border: 3px solid #edf1f4;
+            padding: 15px 20px 10px;
+            border-radius: 10px;
+            background: linear-gradient(315deg,#03a9f4,#0082bc);
+        }
+
+            .login .fingerprint .fingerprintBox img {
+                max-width: 40px;
+                filter: invert(1);
+                animation: animate 1s linear infinite;
+            }
+
+@keyframes animate {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.login .fingerprint p {
+    font-weight: 500;
+}
+
+.info-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    width: 350px;
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+}
+
+    .info-card h1 {
+        font-size: 1.5em;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .info-card .description {
+        font-size: 1em;
+        color: #666;
+        margin-bottom: 20px;
+    }
+
+    .info-card .details {
+        text-align: left;
+        margin-bottom: 20px;
+    }
+
+        .info-card .details p {
+            margin: 5px 0;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+.action-btn {
+    background-color: #007BFF;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+    .action-btn:hover {
+        background-color: #0056b3;
+    }
+
+.info-card-header {
+    background: linear-gradient(135deg, #a8e063, #56ab2f); /* Light green gradient */
+    color: #fff;
+    padding: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+
+.info-card-content {
+    padding: 20px;
+    color: #333;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+    .info-card-content ul {
+        list-style: none;
+        margin-top: 10px;
+    }
+
+    .info-card-content li {
+        margin: 5px 0;
+        font-size: 0.9rem;
+    }
+
+.info-card-footer {
+    background: #f9f9f9;
+    padding: 20px;
+}
+
+.cta-btn {
+    display: inline-block; /* Makes it behave like a button */
+    text-decoration: none; /* Removes underline from the hyperlink */
+    background: linear-gradient(135deg, #43cea2, #185a9d);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease;
+    text-align: center;
+}
+
+    .cta-btn:hover {
+        background: linear-gradient(135deg, #185a9d, #43cea2);
+        transform: scale(1.05);
+    }
+
+
+/* Subtle fade-in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

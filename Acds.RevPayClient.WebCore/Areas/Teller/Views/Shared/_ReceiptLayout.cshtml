@@ -1,0 +1,16 @@
+﻿@{
+	var userFullNames = User.FindFirst(c => c.Type == ClaimTypes.GivenName)?.Value;
+	var userRole = User.FindFirst(c => c.Type == ClaimTypes.Dsa)?.Value;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<body class="  pace-done">
+
+            @RenderBody()
+
+
+	
+</body>
+</html>

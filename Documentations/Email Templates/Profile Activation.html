@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to the RevPay Client</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+        .email-container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333333;
+            font-size: 24px;
+        }
+        p {
+            font-size: 16px;
+            color: #555555;
+            line-height: 1.6;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #000000;
+        }
+        .footer {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #888888;
+            text-align: center;
+        }
+        .footer a {
+            color: #888888;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <h1>Welcome to the RevPay Client – User Access Created</h1>
+
+        <p>Dear <span class="highlight"><%User.UserFullName%></span>,</p>
+
+        <p>I am pleased to inform you that your User account has been successfully created on the RevPay Client Application.</p>
+
+        <p><strong>Your account details are as follows:</strong></p>
+        <ul>
+            <li><strong>Username:</strong> <%User.UserName%></li>
+            <li><strong>User  Role:</strong> <%User.UserRole%></li>
+			<li><strong>User  Location:</strong> <%User.UserBranchName%></li>
+			<li><strong>Teller ID:</strong> <%User.TellerID%></li>
+           
+        </ul>
+
+        <p>Please follow the instructions below to complete your initial login:</p>
+        <ol>
+            <li>Click on this link:  <a href="<%Application.ActivationUrl%>" target="_blank"><%Application.ApplicationName%></a>.</li> 
+            <li>You will be prompted to set your password to something secure.</li>
+            <li>If you encounter any issues, feel free to contact the IT support team at <a href="mailto:<%Application.ApplicationSupportEmail%>"><%Application.ApplicationSupportEmail%></a> or <a href="tel:<%Application.PhoneNo%>"><%Application.PhoneNo%></a>.</li>
+        </ol> 
+		
+        <p>If you have any questions or need assistance getting started, please don't hesitate to reach out. We are here to support you every step of the way.</p>
+
+        <p>Once again, welcome to the team! We look forward to seeing the positive impact you will have on our customers and operations.</p>
+
+        <p>Best regards,</p>
+        <p><strong><%Application.ApplicationName%> Team</strong><br>
+      
+
+       
+    </div>
+</body>
+</html>

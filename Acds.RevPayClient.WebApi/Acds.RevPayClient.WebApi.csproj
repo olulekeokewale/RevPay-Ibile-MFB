@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="log4net" Version="3.2.0" />
+    <PackageReference Include="Microsoft.AspNet.Mvc" Version="5.3.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Versioning" Version="5.1.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Log4Net.AspNetCore" Version="8.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+    <PackageReference Include="System.Linq.Dynamic.Core" Version="1.7.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Acds.Core.AccessManagement\Acds.Core.AccessManagement.csproj" />
+    <ProjectReference Include="..\Acds.Core.Applications\Acds.Core.Applications.csproj" />
+    <ProjectReference Include="..\Acds.Core.AuditManagement\Acds.Core.AuditManagement.csproj" />
+    <ProjectReference Include="..\Acds.Core.SettingsManagement\Acds.Core.SettingsManagement.csproj" />
+    <ProjectReference Include="..\Acds.Core.Web.Framework\Acds.Core.Web.Framework.csproj" />
+    <ProjectReference Include="..\Acds.Core\Acds.Core.csproj" />
+    <ProjectReference Include="..\Acds.RevPayClient.DataAccess\Acds.RevPayClient.DataAccess.csproj" />
+    <ProjectReference Include="..\Acds.RevPayClient.Domain\Acds.RevPayClient.Domain.csproj" />
+    <ProjectReference Include="..\Acds.RevPayClient.Qore\Acds.RevPayClient.Qore.csproj" />
+    <ProjectReference Include="..\Acds.RevPayClient.RevPayApis\Acds.RevPayClient.RevPayApis.csproj" />
+    <ProjectReference Include="..\Acds.RevPayClient.Services\Acds.RevPayClient.Services.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,565 @@
+﻿ @model Acds.RevPayClient.WebCore.Areas.Teller.Models.Sweeps.InterBankViewBank
+@{
+	ViewBag.Title = "Inter-Bank Sweep";
+	Layout = "_MenuLayout";
+   // Model = new Acds.RevPayClient.Web.Areas.Teller.Models.InterBankSweepModel();
+}
+ 
+
+<style>
+    .hidden {
+        display: none;
+    }
+
+    .error {
+        color: red;
+    }
+</style>
+
+<!-- begin #content -->
+<div id="content" class="content mt-4">
+    <!-- begin breadcrumb -->
+    <ol class="breadcrumb pull-right">
+        <li class="breadcrumb-item"><a href="/teller">Home</a></li>
+        <li class="breadcrumb-item active">Inter-Bank Sweep</li>
+    </ol>
+    <!-- end breadcrumb -->
+    <!-- begin row -->
+    <div class="row mt-5">
+        <div class="col-lg-2"></div>
+        <div class="col-lg-8">
+            <!-- begin panel -->
+            <div class="panel panel-inverse" data-sortable-id="form-stuff-1">
+                <!-- begin panel-heading -->
+                <div class="panel-heading">
+                    <div class="panel-heading-btn">
+                    </div>
+					<h4 class="panel-title">Inter-Bank Sweep Transaction</h4>
+                </div>
+                <!-- end panel-heading -->
+                <!-- begin panel-body -->
+                <div class="panel-body">
+                    <form>
+						@Html.HiddenFor(t => t.RequestCode)
+                        <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3" style="text-align:right;">Select Source Account</label>
+                            <div class="col-md-6">
+								@Html.DropDownListFor(
+																	m => m.SourceAccountId,
+																	Model.SourceAccountList,
+																	"-- Select Account to Sweep from --",
+																	new { @class = "form-control", id = "SourceAccountId" }
+																	)
+
+                            </div>
+                        </div>  
+						<div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3" style="text-align:right;">Account Name</label>
+                            <div class="col-md-6">
+                                <input type="text" class="form-control m-b-5" id="accountName" name="accountName" placeholder=""  readonly/>
+                            </div>
+                        </div>
+
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Account Balance</label>
+							<div class="col-md-6">
+								<input type="text" class="form-control m-b-5" id="accountBalance" name="accountBalance" placeholder="" readonly />
+							</div>
+						</div>
+                        <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3" style="text-align:right;">Select Destination Bank</label>
+                            <div class="col-md-6">
+								@Html.DropDownListFor(
+																	m => m.DestinationBankCode,
+																	Model.DestinationBankList,
+																	"-- Select Destination Bank --",
+																	new { @class = "form-control", id = "destinationBankCode" }
+																	)
+
+								 
+                            </div> 
+                        </div>
+
+                         <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3" style="text-align:right;">Destination Account</label>
+                            <div class="col-md-6">
+                                <input type="number" class="form-control m-b-5" id="destinationAccount" placeholder="Enter Account No." />
+                            </div>
+                        </div>
+
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Destination Account Name</label>
+							<div class="col-md-6">
+								<input type="text" class="form-control m-b-5" id="destinationAccountName" name="destinationAccountName" readonly placeholder="" />
+							</div>
+						</div>
+
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Amount to Sweep</label>
+							<div class="col-md-6">
+								<input type="text" class="form-control m-b-5" id="amountSweep" name="amountSweep"   placeholder="" />
+							</div>
+						</div>
+                        <div class="form-group row m-b-0">
+                            <label class="col-md-3 col-sm-4 col-form-label">&nbsp;</label>
+                            <div class="col-md-9 col-sm-8">
+                                <button type="button" class="btn btn-primary" style.display='block' id="postInterBank">Post Sweep</button>
+
+                            </div>
+
+                           
+                        </div>
+                    </form>
+                </div>
+                <!-- end panel-body -->
+
+            </div>
+            <!-- end panel -->
+        </div>
+        <div class="col-lg-2"></div>
+    </div>
+    <!-- end row -->
+</div>
+<!-- end #content -->
+<!-- begin scroll to top btn -->
+<a href="javascript:;" class="btn btn-icon btn-circle btn-success btn-scroll-to-top fade" data-click="scroll-top"><i class="fa fa-angle-up"></i></a>
+<!-- end scroll to top btn -->
+
+
+
+<script src="../assets/plugins/jquery/jquery-3.6.0.min.js"></script>
+<script src="../assets/plugins/bootstrap-sweetalert/sweetalert.min.js"></script>
+
+<script type="text/javascript">
+
+	var actResponse = {
+		Status: '',
+		StatusMessage: '',
+		AccountName :'',
+		AccountBalance: 0
+
+	};
+
+	function formatMoney(amount, currency = 'NGN') {
+		return new Intl.NumberFormat('en-NG', {
+			style: 'currency',
+			currency: currency
+		}).format(amount);
+	}
+
+	var validateAccount = async function (accountNo) {
+
+		var jsonData = {
+           // "bankCode": bankCode,
+			"accountNo": accountNo
+		};
+		jsonData = JSON.stringify(jsonData);
+
+		try {
+
+
+			const response = await $.ajax({
+				url: '/validateaccount?accountNo=' + accountNo ,
+				type: 'GET', 
+				contentType: 'application/json',
+				accept: 'application/json'
+			});
+
+			if (response.account.status == 'Success') {
+				actResponse.Status = 'Success';
+				actResponse.AccountName = response.account.name;
+				actResponse.AccountBalance = response.account.availableBalance;
+			} 
+			else {
+
+				actResponse.Status = 'Failed';
+				actResponse.StatusMessage = response.statusMessage;
+			}
+		
+		} 
+		catch (error) {
+			console.error('Error:', error.statusText);
+			actResponse.Status = 'Failed';
+			actResponse.StatusMessage = error.statusText;
+		}
+
+		return actResponse;
+
+
+	}
+	
+	var getAccountBalance = async function (accountNo) { 
+		 
+		try {
+
+
+			const response = await $.ajax({
+				url: '/balanceenquiry?accountNo=' + accountNo,
+				type: 'GET',
+				contentType: 'application/json',
+				accept: 'application/json'
+			});
+ 
+			return response.availableBalance;
+
+		}
+		catch (error) {
+			console.error('Error:', error.statusText);
+			actResponse.Status = 'Failed';
+			actResponse.StatusMessage = error.statusText;
+		}
+
+		return actResponse;
+
+
+	}
+
+	var validateExternalAccount = async function (bankCode,accountNo) {
+
+		var jsonData = {
+			"AccountNo": accountNo,
+			"BankCode": bankCode
+		};
+		
+		jsonData = JSON.stringify(jsonData);
+
+		try { 
+			const response = await $.ajax({
+				url: '/validateextaccount' ,
+				type: 'POST',
+				data: jsonData,
+				contentType: 'application/json',
+				accept: 'application/json'
+			});
+
+			if (response.status == 'Success') {
+				actResponse.Status = 'Success';
+				actResponse.AccountName = response.name;
+			} else {
+
+				actResponse.Status = 'Failed';
+				actResponse.StatusMessage = response.responseMessage;
+			}
+		} catch (error) {
+			console.log('Error:', error.statusText);
+			actResponse.Status = 'Failed';
+			actResponse.StatusMessage = error.statusText;
+		}
+
+		return actResponse;
+
+
+	}
+
+	var postInterBankSweep = async function (requestCode,sourceAccountNo, destinationBankCode, destinationAccountNo, amount) {
+
+		// public string SourceAccountNo { get; set; }
+		// public string DestinationAccountNo { get; set; }
+		// public string Amount { get; set; }
+		// public string DestinationBankCode { get; set; }
+		var jsonData = {
+			"SourceAccountNo": sourceAccountNo,
+			"DestinationBankCode": destinationBankCode,
+			"DestinationAccountNo": destinationAccountNo,
+			"Amount": amount,
+			"RequestCode": requestCode
+
+		};
+		jsonData = JSON.stringify(jsonData);
+
+		try {
+			const response = await $.ajax({
+				url: '/postinterbanksweep',
+				type: 'POST',
+				data: jsonData,
+				contentType: 'application/json',
+				accept: 'application/json'
+			});
+
+			if (response.status == 'Success') {
+				actResponse.Status = 'Success';
+				actResponse.StatusMessage = response.statusMessage;
+			} else {
+
+				actResponse.Status = 'Failed';
+				actResponse.StatusMessage = response.statusMessage;
+			}
+		} catch (error) {
+			console.log('Error:', error.statusText);
+			actResponse.Status = 'Failed';
+			actResponse.StatusMessage = error.statusText;
+		}
+
+		return actResponse;
+
+
+	}
+	
+	var pushPaymentNotification = async function (tranxnId) {
+
+		var jsonData = {
+			"transactionId": tranxnId
+		};
+		jsonData = JSON.stringify(jsonData);
+
+		try {
+			const response = await $.ajax({
+				url: '/pushnotificaton',
+				type: 'POST',
+				data: jsonData,
+				contentType: 'application/json',
+				accept: 'application/json'
+			});
+
+			if (response.status == 'Success') {
+				transactionResponse.Status = 'Success';
+				transactionResponse.StatusMessage = response.statusMessage;
+			} else {
+
+				transactionResponse.Status = 'Failed';
+				transactionResponse.StatusMessage = response.statusMessage;
+			}
+		} catch (error) {
+			console.error('Error:', error.statusText);
+			transactionResponse.Status = 'Failed';
+			transactionResponse.StatusMessage = error.statusText;
+		}
+
+		return transactionResponse;
+
+
+	}
+
+	var postInterBankSweep = async function (requestCode, sourceAccountNo, destinationBankCode, destinationAccountNo, amount) {
+
+		var jsonData = {
+			"SourceAccountNo": sourceAccountNo,
+			"DestinationBankCode": destinationBankCode,
+			"DestinationAccountNo": destinationAccountNo,
+			"Amount": amount,
+			"RequestCode": requestCode
+		};
+
+		jsonData = JSON.stringify(jsonData);
+
+		// Initialize response object
+		var actResponse = {
+			Status: '',
+			StatusMessage: '',
+			Data: null
+		};
+
+		try {
+			const response = await $.ajax({
+				url: '/postinterbanksweep',
+				type: 'POST',
+				data: jsonData,
+				contentType: 'application/json',
+				accept: 'application/json',
+				timeout: 30000 // 30 second timeout
+			});
+
+			// Handle successful response
+			if (response.status === 'Success') {
+				actResponse.Status = 'Success';
+				actResponse.StatusMessage = response.statusMessage || 'Transaction successful';
+				actResponse.Data = response.data || response;
+			} else {
+				actResponse.Status = 'Failed';
+				actResponse.StatusMessage = response.statusMessage || 'Transaction failed';
+				actResponse.Data = response;
+			}
+
+		} catch (error) {
+			console.log('Error:', error);
+
+			// Enhanced error handling
+			actResponse.Status = 'Failed';
+
+			if (error.responseJSON && error.responseJSON.statusMessage) {
+				actResponse.StatusMessage = error.responseJSON.statusMessage;
+			} else if (error.statusText) {
+				actResponse.StatusMessage = error.statusText;
+			} else if (error.message) {
+				actResponse.StatusMessage = error.message;
+			} else {
+				actResponse.StatusMessage = 'An unexpected error occurred';
+			}
+
+			// Include more error details
+			actResponse.ErrorCode = error.status;
+			actResponse.ErrorDetails = error.responseJSON || error;
+		}
+
+		return actResponse;
+	};
+	
+	$(document).on('change', '#sourceAccountId', function (event) {
+		event.stopPropagation(); // Prevents the event from bubbling up
+		//console.log("sourceAccountId button clicked!");
+		var accountNo = $('#sourceAccountId').val().trim();
+		validateAccount(accountNo).then(response => {
+			//var accountBalance =   getAccountBalance(accountNo);
+		 
+			if (response.Status == 'Success') {
+				//$('#accountName').val(status.AccountName);
+				$('#accountName').val(response.AccountName);
+				$('#accountBalance').val(formatMoney(response.AccountBalance, 'NGN'));
+
+				//accountNameInput.value = status.AccountName; // Set account name based on the selected text
+				 
+			}
+			else {
+				Swal.fire("Sweep", response.StatusMessage, "error");
+			}
+			 
+		})
+			.catch(error => {
+				Swal.fire("Sweep", error, "error");
+				processStatus = 'Failed';
+			});
+	});
+
+	$(document).on('blur', '#destinationAccount', function (event) {
+		event.stopPropagation(); // Prevents the event from bubbling up
+		 
+		var accountNo = $('#destinationAccount').val().trim();
+		var bankCode = $('#destinationBankCode').val().trim();
+
+		validateExternalAccount(bankCode, accountNo).then(status => {
+			///var accountNameInput = document.getElementById("accountName");
+			if (status.Status == 'Success') {
+				//$('#accountName').val(status.AccountName);
+				$('#destinationAccountName').val(status.AccountName);
+
+			}
+			else {
+				Swal.fire("Sweep", status.StatusMessage, "error");
+			}
+
+		})
+			.catch(error => {
+				Swal.fire("Sweep", error, "error");
+				processStatus = 'Failed';
+			});
+	})
+	
+	$(document).on('change', '#sourceAccountId', function (event) {
+		event.stopPropagation(); // Prevents the event from bubbling up
+		//console.log("sourceAccountId button clicked!");
+		var accountNo = $('#sourceAccountId').val().trim();
+		validateAccount(accountNo).then(response => {
+			//var accountBalance =   getAccountBalance(accountNo);
+		 
+			if (response.Status == 'Success') {
+				//$('#accountName').val(status.AccountName);
+				$('#accountName').val(response.AccountName);
+				$('#accountBalance').val(formatMoney(response.AccountBalance, 'NGN'));
+
+				//accountNameInput.value = status.AccountName; // Set account name based on the selected text
+				 
+			}
+			else {
+				Swal.fire("Sweep", response.StatusMessage, "error");
+			}
+			 
+		})
+			.catch(error => {
+				Swal.fire("Sweep", error, "error");
+				processStatus = 'Failed';
+			});
+	});
+
+
+	$(document).ready(function () {
+		// Test if jQuery is working
+		 
+		$('#postInterBank').click(function (e) {
+			e.preventDefault();
+			var sourceAccountNo = $('#sourceAccountId').val().trim();
+			var destinationBankCode = $('#destinationBankCode').val().trim();
+			var destinationAccountNo = $('#destinationAccount').val().trim();
+			var amount = $('#amountSweep').val().trim();
+			var requestCode = $('#RequestCode').val().trim();
+			
+			// if (sourceAccountNo == '' || destinationBankCode == '' || destinationAccountNo == '' || amount == '') {
+			// 	Swal.fire("Sweep", "All fields are required", "error");
+			// 	return;
+			// }
+
+			Swal.fire({
+				title: "Inter-Bank Sweep",
+				text: "You are about to post an Inter-Bank Sweep. Please, confirm you want to continue?",
+				icon: "warning", // Changed from type to icon
+				showCancelButton: true,
+				confirmButtonText: "Yes, Continue!",
+				cancelButtonText: "No, please cancel!",
+			}).then(async (result) => {
+				if (result.isConfirmed) {
+					Swal.fire({
+						icon: 'info',
+						title: 'Please wait...',
+						allowEscapeKey: false,
+						allowOutsideClick: false,
+						showConfirmButton: false,
+						willOpen: () => {
+							Swal.showLoading();
+						},
+					});
+					 
+					try {
+						const status = await postInterBankSweep(requestCode, sourceAccountNo, destinationBankCode, destinationAccountNo, amount);
+
+						if (status.Status === 'Success') {
+							Swal.fire("Inter-Bank Sweep", status.StatusMessage, "success");
+							const transUrl = '/sweeprpt';
+
+							setTimeout(() => {
+								window.location.replace(transUrl);
+							}, 5000); // Adjust the timeout as needed
+
+						} else {
+							Swal.fire("Inter-Bank Sweep", status.StatusMessage, "error");
+						}
+					} catch (error) {
+						//console.error('Error:', error);
+						Swal.fire("Error", "An unexpected error occurred while posting an Inter-Bank Sweep.", "error");
+					}
+				} else {
+					// User clicked "No, please cancel!"
+					Swal.fire("Cancelled", "User  locking cancelled", "info");
+				}
+			});
+
+			 
+		});
+	 
+		$("#amountSweep").on("keyup", function () {
+			// let value = $(this).val().replace(/,/g, ''); // Remove existing commas
+			// if ($.isNumeric(value)) {
+			// 	$(this).val(Number(value).toLocaleString());
+			// }
+
+			let value = $(this).val().replace(/,/g, '');
+
+			if ($.isNumeric(value)) {
+				// Split integer and decimal parts
+				let parts = value.split(".");
+				let integerPart = parts[0];
+				let decimalPart = parts.length > 1 ? "." + parts[1] : "";
+
+				// Format integer part with commas
+				let formattedInt = Number(integerPart).toLocaleString();
+
+				// Combine with decimal part
+				$(this).val(formattedInt + decimalPart);
+			}
+
+		});
+
+	});
+
+</script>
+
+ 
+

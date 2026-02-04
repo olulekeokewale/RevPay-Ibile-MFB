@@ -1,0 +1,46 @@
+﻿ 
+#signalDashboard {
+    width: 130px;
+    margin:5px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+}
+
+.signal-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    padding: 5px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.signal-online {
+    background-color: #4caf50;
+    color: white;
+}
+
+.signal-offline {
+    background-color: #f44336;
+    color: white;
+}
+
+.signal-bars {
+    display: flex;
+    gap: 3px;
+}
+
+.bar {
+    width: 15px;
+    height: 10px;
+    background-color: #ccc;
+    border-radius: 2px;
+    transition: all 0.3s;
+}
+
+    .bar.active {
+        background-color: #4caf50;
+        height: 20px;
+    }

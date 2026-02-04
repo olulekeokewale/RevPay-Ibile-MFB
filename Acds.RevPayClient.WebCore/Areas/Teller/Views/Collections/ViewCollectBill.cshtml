@@ -1,0 +1,265 @@
+﻿@model ViewPaymentRequest
+
+@{
+	ViewData["Title"] = "Post Transaction";
+
+}
+
+<link href="../assets/plugins/bootstrap-sweetalert/sweetalert.css" rel="stylesheet" />
+
+<!-- begin #page-container -->
+
+<!-- begin #content -->
+<div id="content" class="content mt-4">
+	<!-- begin breadcrumb -->
+	<ol class="breadcrumb pull-right">
+		<li class="breadcrumb-item"><a href="/teller">Home</a></li>
+		<li class="breadcrumb-item active">Post Transaction</li>
+	</ol>
+	<!-- end breadcrumb -->
+	<!-- begin row -->
+	<div class="row mt-5">
+		<div class="col-lg-2"></div>
+		<div class="col-lg-8">
+			<!-- begin panel -->
+			<div class="panel panel-inverse" data-sortable-id="form-stuff-1">
+				<!-- begin panel-heading -->
+				<div class="panel-heading">
+					<div class="panel-heading-btn">
+					</div>
+					<h4 class="panel-title">Post Transaction</h4>
+				</div>
+				<!-- end panel-heading -->
+				<!-- begin panel-body -->
+				<div class="panel-body">
+
+					<form id="makePaymentForm">
+						<input type="hidden" asp-for="RequestToken" />
+						<input type="hidden" asp-for="TransactionToken" />
+						<input type="hidden" asp-for="TransactionId" />
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Payment / Bill Reference</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="billReferenceNo" name="billReferenceNo" asp-for="BillReferenceNo" disabled />
+							</div>
+						</div>
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Bill Type</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="billType" name="billType" asp-for="BillType" disabled />
+							</div>
+						</div>
+
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Currency</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="currency" name="currency" asp-for="Currency" disabled />
+							</div>
+						</div>
+
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Amount Due</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="billAmount" name="billAmount" asp-for="BillAmount" disabled />
+							</div>
+						</div>
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Amount To Pay</label>
+							<div class="col-md-9">
+								@if (Model.PaymentFlag == "PartPayment")
+								{
+									<input type="text" class="form-control m-b-5" id="amountToPay" name="amountToPay" asp-for="AmountToPay" />
+								}
+								else
+								{
+									<input type="text" class="form-control m-b-5" id="amountToPay" name="amountToPay" asp-for="AmountToPay" disabled />
+								}
+							</div>
+						</div>
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Description</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="bankNote" name="bankNote" asp-for="BankNote" />
+							</div>
+						</div>
+						<div class="form-group row m-b-0">
+							<label class="col-md-3 col-sm-4 col-form-label">&nbsp;</label>
+							<div class="col-md-9 col-sm-8">
+								<button type="button" class="btn btn-primary" id="postTransaction">Post Transaction</button>
+							</div>
+						</div>
+					</form>
+				</div>
+				<!-- end panel-body -->
+
+			</div>
+			<!-- end panel -->
+		</div>
+		<div class="col-lg-2"></div>
+	</div>
+	<!-- end row -->
+
+</div>
+<!-- end #content -->
+<!-- begin scroll to top btn -->
+<a href="javascript:;" class="btn btn-icon btn-circle btn-success btn-scroll-to-top fade" data-click="scroll-top"><i class="fa fa-angle-up"></i></a>
+<!-- end scroll to top btn -->
+@*</div>*@
+
+<script src="../assets/plugins/jquery/jquery-3.6.0.min.js"></script>
+<script src="../assets/plugins/bootstrap-sweetalert/sweetalert.min.js"></script>
+<script type="text/javascript">
+	var paymentStatus = {
+		Status: '',
+		StatusMessage: ''
+	};
+
+	function convertToDecimal(value) {
+		return parseFloat(value.replace(/,/g, ''));
+	}
+
+	var processPayment = async function (billRefNo, billType, currency, bankNote, amountToPay, token, ttoken, tranxId) {
+
+		var jsonData = {
+			"BillReferenceNo": billRefNo,
+			"BillType": billType,
+			"Currency": currency,
+			"BankNote": bankNote,
+			"AmountToPay": amountToPay,
+			"RequestToken": token,
+			"TransactionToken" : ttoken,
+			"TransactionId": tranxId,
+		};
+		jsonData = JSON.stringify(jsonData);
+		   // return Json(new { Status = "Success", ReceiptId = receipt.ReceiptID, StatusMessage = "Transaction Authorized!" ,  PushNotified = 1, Authorized = 1, BankOne =  1 });
+		try {
+			const response = await $.ajax({
+				url: '/posttrxn',
+				type: 'POST',
+				data: jsonData,
+				contentType: 'application/json',
+				accept: 'application/json'
+			});
+
+			if (response.status == 'Success') {
+				paymentStatus.Status = 'Success';
+				paymentStatus.StatusMessage = response.statusMessage;
+
+			} else {
+				paymentStatus.Status = 'Failed';
+				paymentStatus.StatusMessage = response.statusMessage;
+			}
+		} catch (error) {
+			console.error('Error:', error.statusText);
+			paymentStatus.Status = 'Failed';
+			paymentStatus.StatusMessage = error.statusText;
+
+		}
+
+		return paymentStatus;
+
+
+	}
+	
+	$(function () {
+
+		$('#postTransaction').click(async function (e) {
+			e.preventDefault();
+			var billRefNo = $('#billReferenceNo').val().trim();
+			var amountToPay = $('#amountToPay').val().trim();
+			var billType = $('#billType').val().trim();
+			var currency = $('#currency').val().trim();
+			var bankNote = $('#bankNote').val().trim();
+			var token = $('#RequestToken').val().trim();
+			var ttoken = $('#TransactionToken').val().trim();
+			var tranxId = $('#TransactionId').val().trim();
+
+			$("#postTransaction").prop("disabled", true);
+
+			if (amountToPay == '0.00' || amountToPay == '0' || amountToPay == '') {
+				Swal.fire({
+					title: "Bill Collection",
+					text: "Amount to pay cannot be zero or empty",
+					icon: "warning", // Changed from type to icon
+					confirmButtonText: "OK" // Changed to confirmButtonText
+				});
+				$("#postTransaction").prop("disabled", false);
+			} else {
+				Swal.fire({
+					title: "Bill Collection",
+					text: "You are about to collect payment for this Revenue! Please, confirm you want to continue?",
+					icon: "warning", // Changed from type to icon
+					showCancelButton: true,
+					confirmButtonText: "Yes, Continue!",
+					cancelButtonText: "No, Cancel", 
+
+				}).then(async (result) => { // Added async here
+					if (result.isConfirmed) {
+						try {
+							Swal.fire({
+								icon: 'info',
+								title: 'Please wait...',
+								allowEscapeKey: false,
+								allowOutsideClick: false,
+								showConfirmButton: false,
+								willOpen: () => {
+									Swal.showLoading();
+								},
+							});
+							
+							// Assuming processPayment is an async function
+							var response = await processPayment(billRefNo, billType, currency, bankNote, convertToDecimal(amountToPay), token, ttoken, tranxId);
+
+							if (response.Status == 'Success') {
+								Swal.fire("Bill Collection", response.StatusMessage, "success"); // Use response instead of status
+								const transUrl = '/transactions';
+								 
+								setTimeout(() => {
+									window.location.replace(transUrl);
+								}, 3000); // Adjust the timeout as needed
+
+							} else {
+								Swal.fire("Bill Collection", response.StatusMessage, "warning"); // Use response instead of status
+							}
+						} catch (error) {
+							console.log('Payment processing error:', error);
+							Swal.fire("Error", "An unexpected error occurred while processing the payment.", "error");
+						} finally {
+							$("#postTransaction").prop("disabled", false);
+							Swal.hideLoading();
+						}
+					} else if (result.isDismissed) {
+						Swal.fire("Cancelled", "Transaction authorization cancelled", "info");
+						$("#postTransaction").prop("disabled", false);
+					}
+				});
+			}
+		});
+		
+		$("#amountToPay").on("keyup", function () {
+			// let value = $(this).val().replace(/,/g, ''); // Remove existing commas
+			// if ($.isNumeric(value)) {
+			// 	$(this).val(Number(value).toLocaleString());
+			// }
+
+			let value = $(this).val().replace(/,/g, '');
+
+			if ($.isNumeric(value)) {
+				// Split integer and decimal parts
+				let parts = value.split(".");
+				let integerPart = parts[0];
+				let decimalPart = parts.length > 1 ? "." + parts[1] : "";
+
+				// Format integer part with commas
+				let formattedInt = Number(integerPart).toLocaleString();
+
+				// Combine with decimal part
+				$(this).val(formattedInt + decimalPart);
+			}
+
+		});
+
+	});
+
+</script>
+

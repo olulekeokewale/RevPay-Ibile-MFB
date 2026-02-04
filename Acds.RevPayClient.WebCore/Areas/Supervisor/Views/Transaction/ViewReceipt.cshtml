@@ -1,0 +1,144 @@
+﻿@{
+	ViewData["Title"] = "Receipt";
+	Layout = "_MenuLayout";
+}
+@model TransactionReceipt
+@{
+	ViewData["Title"] = "View Receipt";
+
+}
+
+<link href="../assets/plugins/bootstrap-sweetalert/sweetalert.css" rel="stylesheet" />
+
+<!-- begin #page-container -->
+@*<div id="page-container" class="fade page-sidebar-fixed page-header-fixed pt-1">*@
+
+<!-- begin #content -->
+<div id="content" class="content mt-4">
+	<!-- begin breadcrumb -->
+	<ol class="breadcrumb pull-right">
+		<li class="breadcrumb-item"><a href="/Supervisor/Home/Index">Home</a></li>
+		<li class="breadcrumb-item active">Print Receipt</li>
+	</ol>
+	<!-- end breadcrumb -->
+	<!-- begin row -->
+	<div class="row mt-5">
+		<div class="col-lg-2"></div>
+		<div class="col-lg-8">
+			<!-- begin panel -->
+			<div class="panel panel-inverse" data-sortable-id="form-stuff-1">
+				<!-- begin panel-heading -->
+				<div class="panel-heading">
+					<div class="panel-heading-btn">
+					</div>
+					<h4 class="panel-title">Transaction Receipt</h4>
+				</div>
+				<!-- end panel-heading -->
+				<!-- begin panel-body -->
+				<div class="panel-body">
+					<form id="makePaymentForm" >
+						
+						<div class="form-group row m-b-15">
+
+							<label class="col-form-label col-md-3">Payer ID</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="payerID" name="payerID" asp-for="PayerID" disabled />
+							</div>
+						</div>
+						
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3">Payer Name</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="payerName" name="payerName" asp-for="PayerName" disabled />
+							</div>
+						</div>
+
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3">Payment / Bill Reference</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="billReferenceNo" name="billReferenceNo" asp-for="BillReferenceNo" disabled />
+							</div>
+						</div>
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3">Retrieval Reference</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="retrievalReference" name="retrievalReference" asp-for="RetrievalReference" disabled />
+							</div>
+						</div>
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3">Currency</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="currency" name="currency" asp-for="Currency" disabled />
+							</div>
+						</div>
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3">Transaction Amount</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="transactionAmount" name="transactionAmount" asp-for="TransactionAmount" disabled />
+							</div>
+						</div>
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3">Trans ID</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="transID" name="transID" asp-for="TransID" disabled />
+							</div>
+						</div>
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3">Trans Code</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="transCode" name="transCode" asp-for="TransCode" disabled />
+							</div>
+						</div>
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3">Amount To Pay</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="transactionAmount" name="transactionAmount" asp-for="TransactionAmount" disabled />
+							</div>
+						</div>
+						@*  
+						 
+				 
+						public string ReceiptUrl { get; set; }  
+						public string Remark { get; set; }
+ 
+						public string CollectedBy { get; set; }
+						public string AuthorizedBy { get;   set; } *@
+
+						 
+						<div class="form-group row m-b-0">
+
+								<div class="col-md-9 col-sm-8">
+									<a href="@Model.ReceiptUrl" target ="_blank" id="printReceipt" class="btn btn-primary"> Print Receipt</a>
+								</div>
+
+							</div>
+						 
+
+					</form>
+
+
+
+
+				</div>
+				<!-- end panel-body -->
+
+			</div>
+			<!-- end panel -->
+		</div>
+		<div class="col-lg-2"></div>
+	</div>
+	<!-- end row -->
+
+</div>
+<!-- end #content -->
+<!-- begin scroll to top btn -->
+<a href="javascript:;" class="btn btn-icon btn-circle btn-success btn-scroll-to-top fade" data-click="scroll-top"><i class="fa fa-angle-up"></i></a>
+<!-- end scroll to top btn -->
+@*</div>*@
+<!-- Loading spinner (customize as needed) -->
+<div id="isBusyIcon" style="display: none;">
+	<div class="spinner-border text-primary" role="status">
+		<span class="visually-hidden">Loading...</span>
+	</div>
+</div>
+

@@ -1,0 +1,91 @@
+﻿@{
+    ViewData["Title"] = "Receipt Validation";
+    Layout = "_MenuLayout";
+}
+
+<style>
+    .hidden {
+        display: none;
+    }
+
+    .error {
+        color: red;
+    }
+</style>
+<!-- begin #page-container -->
+@*<div id="page-container" class="fade page-sidebar-fixed page-header-fixed pt-1">*@
+
+    <!-- begin #content -->
+<div id="content" class="content mt-4">
+        <!-- begin breadcrumb -->
+        <ol class="breadcrumb pull-right">
+            <li class="breadcrumb-item"><a href="/Home/LandingPage">Home</a></li>
+            <li class="breadcrumb-item active">Receipt Validation</li>
+        </ol>
+        <!-- end breadcrumb -->
+        <!-- begin row -->
+        <div class="row mt-5">
+            <div class="col-lg-2"></div>
+            <div class="col-lg-8">
+                <!-- begin panel -->
+                <div class="panel panel-inverse" data-sortable-id="form-stuff-1">
+                    <!-- begin panel-heading -->
+                    <div class="panel-heading">
+                        <div class="panel-heading-btn">
+                        </div>
+                        <h4 class="panel-title">Receipt Validation</h4>
+                    </div>
+                    <!-- end panel-heading -->
+                    <!-- begin panel-body -->
+                    <div class="panel-body">
+                        <form>
+                            <div class="form-group row m-b-15">
+                                <label class="col-form-label col-md-3" style="text-align:right;">Receipt Number</label>
+                                <div class="col-md-9">
+                                    <input type="text" class="form-control m-b-5" id="receiptNumber" placeholder="Enter Receipt Number e.g 222674" />
+                                </div>
+                            </div>
+                            <div class="form-group row m-b-15">
+                                <label class="col-form-label col-md-3" style="text-align:right;">Phone Number</label>
+                                <div class="col-md-9">
+                                    <input type="text" class="form-control m-b-5" id="phoneNumbber" placeholder="Enter Sender Phone Number e.g 09055102808" />
+                                </div>
+                            </div>
+                            <div class="form-group row m-b-0">
+                                <label class="col-md-3 col-sm-4 col-form-label">&nbsp;</label>
+                                <div class="col-md-9 col-sm-8">
+                                    <button type="button" class="btn btn-primary" style.display='block' id="validateButton">Validate</button>
+                                </div>
+
+                                <label class="col-md-3 col-sm-4 col-form-label">&nbsp;</label>
+                                <div class="col-md-9 col-sm-8 mt-5">
+                                    <p id="errorMessage" class="hidden error"></p>
+                                    <p id="successMessage" class="hidden success">Number is correct. You can proceed.</p>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+                    <!-- end panel-body -->
+
+                </div>
+                <!-- end panel -->
+            </div>
+            <div class="col-lg-2"></div>
+        </div>
+        <!-- end row -->
+    </div>
+    <!-- end #content -->
+    <!-- begin scroll to top btn -->
+    <a href="javascript:;" class="btn btn-icon btn-circle btn-success btn-scroll-to-top fade" data-click="scroll-top"><i class="fa fa-angle-up"></i></a>
+    <!-- end scroll to top btn -->
+@*</div>*@
+<!-- end page container -->
+
+<script>
+    document.getElementById("validateButton").addEventListener("click", function () {
+        document.getElementById("validPayerName").classList.remove("hidden");
+    });
+</script>
+
+<script src="../assets/js/mainJS/VerifyPayer.js"></script>

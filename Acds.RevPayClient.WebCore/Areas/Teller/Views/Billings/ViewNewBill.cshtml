@@ -1,0 +1,101 @@
+﻿@{
+    ViewData["Title"] = "Creating New Bill";
+    Layout = "_MenuLayout";
+}
+
+<style>
+    .hidden {
+        display: none;
+    }
+
+    .error {
+        color: red;
+    }
+</style>
+
+    <!-- begin #content -->
+<div id="content" class="content mt-4">
+        <!-- begin breadcrumb -->
+        <ol class="breadcrumb pull-right">
+            <li class="breadcrumb-item"><a href="/teller">Home</a></li>
+            <li class="breadcrumb-item active">Verify Payer Id</li>
+        </ol>
+        <!-- end breadcrumb -->
+        <!-- begin row -->
+        <div class="row mt-5">
+            <div class="col-lg-2"></div>
+            <div class="col-lg-8">
+                <!-- begin panel -->
+                <div class="panel panel-inverse" data-sortable-id="form-stuff-1">
+                    <!-- begin panel-heading -->
+                    <div class="panel-heading">
+                        <div class="panel-heading-btn">
+                        </div>
+                        <h4 class="panel-title">Verify Payer Id</h4>
+                    </div>
+                    <!-- end panel-heading -->
+                    <!-- begin panel-body -->
+                    <div class="panel-body">
+                        <form>
+                            <div class="form-group row m-b-15">
+                                <label class="col-form-label col-md-3" style="text-align:right;">Select Category</label>
+                                <div class="col-md-9">
+                                    <select class="form-control" id="payerTypeList" name="payerTypeList">
+                                        <option value="N">INDIVIDUAL (N)</option>
+                                        <option value="C">CORPORATE (C)</option>
+                                        <option value="J">JOINT (J)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group row m-b-15">
+                                <label class="col-form-label col-md-3" style="text-align:right;">Enter Payer-Id</label>
+                                <div class="col-md-9">
+                                    <input type="number" class="form-control m-b-5" id="payerId" placeholder="Enter Payer-Id e.g 222674" />
+                                </div>
+                            </div>
+
+                        <div class="form-group row m-b-15 hidden" id="validPayerName">
+                            <label class="col-form-label col-md-3" style="text-align:right;">Payer Name</label>
+                            <div class="col-md-9">
+                                <input type="text" class="form-control m-b-5" id="payerName" placeholder="" disabled/>
+                            </div>
+                        </div>
+                            <div class="form-group row m-b-0">
+                                <label class="col-md-3 col-sm-4 col-form-label">&nbsp;</label>
+                                <div class="col-md-9 col-sm-8">
+                                    <button type="button" class="btn btn-primary" @* style="background:seagreen;" *@ style.display='block' id="validateButton">Verify Payer</button>
+                                <button type="button" class="btn btn-warning" @* style="background:#ff8b00;" *@><a style="text-decoration:none; color:#fff;" id="generateButton" name="generateButton">Generate Reference</a></button>
+                                </div>
+
+                                <label class="col-md-3 col-sm-4 col-form-label">&nbsp;</label>
+                                <div class="col-md-9 col-sm-8 mt-5">
+                                    <p id="errorMessage" class="hidden error">Number is not correct</p>
+                                    <p id="successMessage" class="hidden success">Number is correct. You can proceed.</p>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+                    <!-- end panel-body -->
+
+                </div>
+                <!-- end panel -->
+            </div>
+            <div class="col-lg-2"></div>
+        </div>
+        <!-- end row -->
+    </div>
+    <!-- end #content -->
+    <!-- begin scroll to top btn -->
+    <a href="javascript:;" class="btn btn-icon btn-circle btn-success btn-scroll-to-top fade" data-click="scroll-top"><i class="fa fa-angle-up"></i></a>
+    <!-- end scroll to top btn -->
+
+ 
+<script>
+    document.getElementById("validateButton").addEventListener("click", function () {
+        document.getElementById("validPayerName").classList.remove("hidden");
+    });
+</script>
+ 
+
+<script src="../assets/js/mainJS/VerifyPayer.js"></script>

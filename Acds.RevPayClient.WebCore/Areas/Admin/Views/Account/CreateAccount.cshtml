@@ -1,0 +1,217 @@
+﻿@{
+	@model AccountViewModel
+    ViewData["Title"] = "Account";
+    Layout = "_MenuLayout";
+}
+
+<!-- begin #page-container -->
+<!-- begin #content -->
+<div id="content" class="content mt-4">
+    <!-- begin breadcrumb -->
+    <ol class="breadcrumb pull-right">
+        <li class="breadcrumb-item"><a href="/teller">Home</a></li>
+        <li class="breadcrumb-item active">Account</li>
+    </ol>
+    <!-- end breadcrumb -->
+    <!-- begin row -->
+    <div class="row mt-5">
+        <div class="col-lg-2"></div>
+        <div class="col-lg-8">
+            <!-- begin panel -->
+            <div class="panel panel-inverse" data-sortable-id="form-stuff-1">
+                <!-- begin panel-heading -->
+                <div class="panel-heading">
+                    <div class="panel-heading-btn">
+                    </div>
+                    <h4 class="panel-title">Account</h4>
+                </div>
+                <!-- end panel-heading -->
+                <!-- begin panel-body -->
+                <div class="panel-body">
+					<form id="validate-account">
+						@Html.HiddenFor(m => m.RequestToken)
+                        <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3" style="text-align:right;">Account Name</label>
+                            <div class="col-md-9">
+                                <input type="text" class="form-control m-b-5" placeholder="Input Account Name"  id="accountName"/>
+                            </div>
+                        </div>
+                        <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3" style="text-align:right;">Account Number</label>
+                            <div class="col-md-9">
+								<input type="text" class="form-control m-b-5" placeholder="Input Account Number" id="accountNo" />
+                            </div>
+                        </div>
+                        <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3" style="text-align:right;">Description</label>
+                            <div class="col-md-9">
+								<input type="text" class="form-control m-b-5" placeholder="Input Description" id="description" />
+                            </div>
+                        </div>
+
+                        <div class="form-group row m-b-0">
+                            <label class="col-md-3 col-sm-4 col-form-label">&nbsp;</label>
+                            <div class="col-md-9 col-sm-8">
+                                <button type="button" class="btn btn-primary" id="btnSubmit">Submit</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <!-- end panel-body -->
+
+            </div>
+            <!-- end panel -->
+        </div>
+        <div class="col-lg-2"></div>
+
+    </div>
+    <!-- end row -->
+</div>
+<!-- end #content -->
+<!-- begin scroll to top btn -->
+<a href="javascript:;" class="btn btn-icon btn-circle btn-success btn-scroll-to-top fade" data-click="scroll-top"><i class="fa fa-angle-up"></i></a>
+<!-- end scroll to top btn -->
+<!-- end page container -->
+
+
+<script src="../assets/plugins/jquery/jquery-3.6.0.min.js"></script> 
+<script type="text/javascript">
+	var response = {
+		Status: '',
+		StatusMessage: ''
+
+	};
+
+	var submitAccount = async function (  accountName, accountNo, description, token) {
+
+
+		var jsonData = {
+
+			"AccountName": accountName,
+			"AccountNo": accountNo,
+			"Description": description, 
+			"RequestToken" : token
+		};
+		jsonData = JSON.stringify(jsonData);
+
+		try {
+			const result = await $.ajax({
+				url: '/addaccount',
+				type: 'POST',
+				data: jsonData,
+				contentType: 'application/json',
+				accept: 'application/json'
+			});
+
+			if (result.success == true) {
+				response.Status = 'Success';
+				response.StatusMessage = result.message;
+			} else {
+
+				response.Status = 'Failed';
+				response.StatusMessage = result.message;
+			}
+		} catch (error) {
+			console.log('Error:', error.statusText);
+			response.Status = 'Failed';
+			response.StatusMessage = error.statusText;
+		}
+
+		return response;
+
+
+	}
+
+
+	$(function () {
+		// console.log("jQuery:", typeof jQuery); // should be "function"
+		// console.log("Validate:", typeof $.fn.validate); // should be "function"
+
+
+		// $('#validate-account').validate({
+		// 	rules: {
+		// 		accountName: {
+		// 			required: true,
+		// 			minlength: 3
+		// 		},
+		// 		accountNo: {
+		// 			required: true,
+		// 			digits: true, // if account number is numeric
+		// 			minlength: 10
+		// 		}
+
+
+		// 	},
+		// 	messages: {
+		// 		accountName: {
+		// 			required: "Please provide the Account Name",
+		// 			minlength: "Your name must be at least 3 characters long"
+		// 		},
+		// 		accountNo: {
+		// 			required: "Please provide the Account No",
+		// 			email: "Please enter a valid email address"
+		// 		},
+
+
+		// 	},
+		// 	submitHandler: function (form) {
+		// 		// Code to handle form submission
+		// 		//	alert('Form is valid and ready to be submitted!');
+		// 		//form.submit(); // Submit the form
+		// 	}
+		// });
+
+		$('#btnSubmit').click(function (e) {
+			e.preventDefault();
+			//$("#frmAddUser").validate();
+			// var isValid = $('#validate-account').valid();
+
+			// if (isValid) {
+
+				Swal.fire({
+					title: "Add Account",
+					text: "Do you want to add this account? Please, confirm you want to continue?",
+					icon: "warning", // Changed from type to icon
+					showCancelButton: true,
+					confirmButtonText: "Yes, Continue!",
+					cancelButtonText: "No, please cancel!",
+				}).then(async (result) => {
+					if (result.isConfirmed) {
+
+						 
+						var accountName = $('#accountName').val();
+						var description = $('#description').val();
+						var accountNo = $('#accountNo').val();
+						var token = $('#RequestToken').val();
+
+						try {
+						const status = await submitAccount(accountName, accountNo, description, token);
+							if (status.Status === 'Success') {
+								Swal.fire("Add Account", status.StatusMessage, "success");
+								const transUrl = '/accounts';
+
+								setTimeout(() => {
+									window.location.replace(transUrl);
+								}, 5000); // Adjust the timeout as needed
+							} else {
+								Swal.fire("Add Account", status.StatusMessage, "error");
+							}
+						} catch (error) {
+							console.log('Error:', error);
+							Swal.fire("Error", "An unexpected error occurred while creating the account.", "error");
+						}
+					} else {
+						// User clicked "No, please cancel!"
+						Swal.fire("Cancelled", "Account  Creation cancelled", "info");
+					}
+				});
+			// }
+
+
+		});
+
+
+
+	});
+
+</script>

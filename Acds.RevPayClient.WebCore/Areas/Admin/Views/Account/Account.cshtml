@@ -1,0 +1,173 @@
+﻿<style>
+    /* Make buttons green */
+    .dt-button {
+        background-color: #28a745 !important; /* Green background */
+        color: #fff !important; /* White text */
+        border: none !important; /* Remove borders */
+        border-radius: 5px; /* Rounded corners */
+        padding: 8px 12px; /* Add padding */
+    }
+
+    .dt-button:hover {
+        /* background-color: #218838 !important; /* Darker green on hover */
+            background-color: #f59c1a !important; /* Darker green on hover*/
+            color: #fff !important;
+        }
+</style>
+
+<!-- begin #content -->
+<div id="content" class="content mt-4">
+    <!-- begin breadcrumb -->
+    <ol class="breadcrumb pull-right">
+        <li class="breadcrumb-item"><a href="/admin">Home</a></li>
+        <li class="breadcrumb-item active">List of Account</li>
+    </ol>
+    <!-- BEGIN EXAMPLE TABLE PORTLET-->
+    <div class="portlet light">
+        <div class="portlet-title">
+            <div class="caption font-dark">
+                <i class="icon-settings font-dark"></i>
+                <span class="caption-subject bold uppercase"> Account</span>
+            </div>
+
+        </div>
+        <!-- end breadcrumb -->
+        <!-- begin row -->
+        <div class="row mt-5">
+
+            <!-- begin panel -->
+            <div class="panel panel-inverse" data-sortable-id="form-stuff-1" style="width:100%;">
+                <!-- begin panel-heading -->
+                <div class="panel-heading">
+                    <div class="panel-heading-btn">
+                    </div>
+                    <h4 class="panel-title">Account</h4>
+                </div>
+                <!-- end panel-heading -->
+                <!-- begin panel-body -->
+
+                <div class="panel-body">
+                    <div class="mb-3">
+                        <a class="btn btn-primary" href="/createaccount"> Create Account</a>
+                    </div>
+                    <table id="accounts-table" class="table table-striped table-bordered  table-responsive">
+                         
+                    </table>
+                </div>
+                <!-- end panel-body -->
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- END EXAMPLE TABLE PORTLET-->
+</div>
+<script src="../assets/plugins/jquery/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+
+<script type="text/javascript">
+    var accountList;
+
+    getAccountList = function () {
+
+        if (accountList != null)
+            accountList.destroy();
+
+        var actionUrl = '@Url.Action("GetAccounts", "Account", new { area = "Admin" })'; //'';//'/Admin/Account/GetAccounts',//
+
+        accountList = $('#accounts-table').DataTable({
+            "serverSide": true,
+            "processing": true,
+            "dom": 'Bfrtip',
+            buttons: [
+
+                {
+                    // extend: 'excelHtml5',
+                    // text: '<i class="fa fa-file-excel-o fa-lg" style="color:green"></i>',
+                    // className: 'btn btn-default',
+                    extend: 'excel',
+                    text: '<i class="fas fa-file-excel"></i> Excel', // Font Awesome icon
+                     titleAttr: 'Export as Excel',
+                    pageSize: 'LEGAL',
+                    orientation: 'landscape',
+                    exportOptions: {
+                        columns: [0, 1, 2, 3, 4, 5, 6, 7]
+                    }
+
+                },
+                {
+                    // extend: 'pdfHtml5',
+                    // text: '<i class="fa fa-file-pdf-o fa-lg" style="color:red"></i>',
+                    // className: 'btn btn-default',
+                    extend: 'pdf',
+                    text: '<i class="fas fa-file-pdf"></i> PDF', // Font Awesome icon
+                    titleAttr: 'Export as PDF',
+                    pageSize: 'LEGAL',
+                    orientation: 'landscape',
+                    exportOptions: {
+                        columns: [0, 1, 2, 3, 4, 5, 6, 7]
+                    }
+
+                }
+
+
+            ],
+                scrollX: true,
+                scrollCollapse: true,
+                "ajax": {
+                "url": actionUrl,
+                "type": 'POST',
+                    // "data": function (data) {
+
+                    //     // data.yearId = yearId;
+                    //     // data.taxPayerId = payerId;
+                    // }
+                },
+                fixedColumns: true,
+                "columns": [
+
+                    { "data": "sNo", "title": "S.N", "searchable": false, "width": 50, "sortable": false },
+                    { "data": "accountName", "title": "Account Name", "searchable": true, "width": 200, "sortable": true },
+                    { "data": "accountNo", "title": "Account No", "searchable": true, "width": 100 },
+                    { "data": "description", "title": "Description", "searchable": true, "width": 250 },
+                    { "data": "status", "title": "Status ", "searchable": true, "width": 120 },
+                    { "data": "created", "title": "Date Created", "searchable": true, "width": 120 },
+                    { "data": "updated", "title": "Date Last Modified", "searchable": false, "width": 120 },
+                    { "data": "createdBy", "title": "Created By", "searchable": false, "width": 120 },
+                    { "data": "lastModifiedBy", "title": "Last Modified By", "searchable": false, "width": 120 }, 
+                    {
+                        "data": null,
+                        "searchable": false,
+                        "sortable": false,
+                        "render": function (o) {
+                            var viewUrl = "@Url.Action("ViewAccount", "Account")?id=" + o.id + "";
+                        return '<a href=\"' + viewUrl + '\" class=\"btn btn-info \"  id="viewAccountId">View Account</a>'; 
+                        }
+                    },
+
+
+                ], 
+                "lengthMenu": [[20, 25, 50, 100], [20, 25, 50, 100]],
+            
+        });
+
+
+
+    }
+
+     $(function () {
+
+
+
+        getAccountList();
+
+    }); 
+
+</script>
+
+
+
+

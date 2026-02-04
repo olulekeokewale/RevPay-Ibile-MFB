@@ -1,0 +1,242 @@
+﻿@{
+	@model UserRoleViewModel
+	ViewData["Title"] = "Assign Role to User";
+}
+
+<!-- begin #page-container -->
+@*<div id="page-container" class="fade page-sidebar-fixed page-header-fixed pt-1">*@
+
+<!-- begin #content -->
+<div id="content" class="content mt-4">
+	<!-- begin breadcrumb -->
+	<ol class="breadcrumb pull-right">
+		<li class="breadcrumb-item"><a href="/admin">Home</a></li>
+		<li class="breadcrumb-item active">Assign Role to User</li>
+	</ol>
+	<!-- end breadcrumb -->
+	<!-- begin row -->
+	<div class="row mt-5">
+		<div class="col-lg-2"></div>
+		<div class="col-lg-8">
+			<!-- begin panel -->
+			<div class="panel panel-inverse" data-sortable-id="form-stuff-1">
+				<!-- begin panel-heading -->
+				<div class="panel-heading">
+					<div class="panel-heading-btn">
+					</div>
+					<h4 class="panel-title">
+						 Assign Role to User 
+					
+					</h4>
+				</div>
+				<!-- end panel-heading -->
+				<!-- begin panel-body -->
+				<div class="panel-body">
+
+					<form id="submitAssignRole" action="/assignRole" method="post">
+						@Html.HiddenFor(m => m.Id)
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Surname</label>
+							<div class="col-md-9">
+								<input class="form-control m-b-5" asp-for="Surname" id="surname" />
+							</div>
+						</div>
+
+
+						@* With the search functionality being in the dropdown *@
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Firstname</label>
+							<div class="col-md-9">
+								<input class="form-control m-b-5" asp-for="Firstname" id="firstname" />
+							</div>
+						</div>
+
+
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Middlename</label>
+							<div class="col-md-9">
+
+								<input class="form-control m-b-5" asp-for="Middlename" id="middlename" />
+
+							</div>
+						</div>
+
+
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Assigned Role</label>
+							<div class="col-md-9">
+								@Html.DropDownListFor(m => m.RoleId, Model.RoleList, "Select an option", new { @class = "form-control  m-b-5", @id = "isSystemRole" })
+								@* <select class="form-control m-b-5" asp-for="IsSystemRole" id="isSystemRole"  asp-items="@Model.IsSystemAcctOptionList" />
+								*@
+							</div>
+						</div>
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Branch</label>
+							<div class="col-md-9">
+								@Html.DropDownListFor(m => m.UserBranchCode, Model.BranchList, "Select an option", new { @class = "form-control  m-b-5", @id = "active" })
+
+								@* <select class="form-control m-b-5" asp-for="Active" id="isactive" asp-items="@Model.ActiveOptionList" />
+								*@
+							</div>
+						</div>
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Teller ID</label>
+							<div class="col-md-9">
+								<input class="form-control m-b-5" asp-for="TellerID" id="tellerID" />
+							</div>
+						</div>
+
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Teller Limit</label>
+							<div class="col-md-9">
+								<input class="form-control m-b-5" asp-for="TellerLimit" id="tellerLimit" />
+							</div>
+						</div>
+						<div class="row" id="demo" style="display:block">
+							<div class="form-group row m-b-0">
+
+								<label class="col-md-3 col-sm-4 col-form-label">&nbsp;</label>
+								<div class="col-md-9 col-sm-8">
+									<button type="submit" class="btn btn-primary" id="submitUpdateRole">Assign Role</button>
+									<button type="button" class="btn btn-warning"><a href="/user?id=@Model.Id" style=" color:#fff; text-decoration:none;">Go Back</a></button>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+				<!-- end panel-body -->
+
+			</div>
+			<!-- end panel -->
+		</div>
+		<div class="col-lg-2"></div>
+	</div>
+	<!-- end row -->
+</div>
+<!-- end #content -->
+<!-- begin scroll to top btn -->
+<a href="javascript:;" class="btn btn-icon btn-circle btn-success btn-scroll-to-top fade" data-click="scroll-top"><i class="fa fa-angle-up"></i></a>
+<!-- end scroll to top btn -->
+@*</div>*@
+<!-- end page container -->
+
+<script src="../assets/plugins/jquery/jquery-3.6.0.min.js"></script>
+<script src="../assets/plugins/bootstrap-sweetalert/sweetalert.min.js"></script>
+
+<script type="text/javascript">
+
+
+	var response = {
+		Status: '',
+		StatusMessage: ''
+
+	};
+	// Function to parse query string
+	function parseQueryStringToJson(query) {
+		const params = new URLSearchParams(query);
+		const jsonObject = {};
+		params.forEach((value, key) => {
+			jsonObject[key] = decodeURIComponent(value);
+		});
+		return jsonObject;
+	}
+	var submitRoleChange = async function (id, roleName, moduleName, description, isSysRole, isActive) {
+
+		var jsonData = {
+			"Id": id,
+			"RoleName": roleName,
+			"AreaName":moduleName,
+			"Description": description,
+			"IsSystemRole": isSysRole,
+			"Active": isActive,
+		};
+		jsonData = JSON.stringify(jsonData);
+
+
+		try {
+			const response = await $.ajax({
+				url: '/updateRole',
+				type: 'POST',
+				data: jsonData,
+				contentType: 'application/json',
+				accept: 'application/json'
+			});
+
+			if (response.success == true) {
+				response.Status = 'Success';
+				response.StatusMessage = response.message;
+			} else {
+
+				response.Status = 'Failed';
+				response.StatusMessage = response.message;
+			}
+		} catch (error) {
+			console.log('Error:', error.statusText);
+			response.Status = 'Failed';
+			response.StatusMessage = error.statusText;
+		}
+
+		return response;
+
+
+	}
+
+
+	$(function () {
+
+		$('#submitEditRole').submit(function (event) {
+			event.preventDefault(); // Prevent the default form submission
+			Swal.fire({
+				title: "Change Role Information",
+				text: "You are about to make changes to a role. Please, confirm you want to continue?",
+				icon: "warning", // Changed from type to icon
+				showCancelButton: true,
+				confirmButtonText: "Yes, Continue!",
+				cancelButtonText: "No, please cancel!",
+			}).then(async (result) => {
+				if (result.isConfirmed) {
+					Swal.fire({
+						icon: 'info',
+						title: 'Please wait...',
+						allowEscapeKey: false,
+						allowOutsideClick: false,
+						showConfirmButton: false,
+						willOpen: () => {
+							Swal.showLoading();
+						},
+					});
+					// User confirmed the action
+					var id = $('#Id').val().trim();
+					var roleName = $('#roleName').val().trim();
+					var moduleName = $('#areaName').val().trim();
+					var description = $('#description').val().trim();
+					var isSysRole = $('#isSystemRole').val().trim();
+					var isActive = $('#active').val().trim();
+
+					try {
+						const status = await submitRoleChange(id, roleName, moduleName, description, isSysRole, isActive);
+						if (status.Status === 'Success') {
+							Swal.fire("Edit Role", "Role updated successfully...", "success");
+							const transUrl = '/roles';
+							setTimeout(() => {
+								window.location.replace(transUrl);
+							}, 5000); // Adjust the timeout as needed
+						} else {
+							Swal.fire("Edit Role", status.StatusMessage, "error");
+						}
+					} catch (error) {
+						console.log('Error:', error);
+						Swal.fire("Error", "An unexpected error occurred while updating the role.", "error");
+					}
+				} else {
+					// User clicked "No, please cancel!"
+					Swal.fire("Cancelled", "Edit Role cancelled", "info");
+				}
+			});
+		});
+
+	});
+
+</script>
+
+

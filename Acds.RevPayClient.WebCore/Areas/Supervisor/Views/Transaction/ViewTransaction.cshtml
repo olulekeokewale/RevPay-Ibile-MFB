@@ -1,0 +1,391 @@
+﻿
+@model Acds.RevPayClient.WebCore.Areas.Teller.Models.Transactions.TransactionViewModel
+@{
+    ViewData["Title"] = "Approve Transaction";
+	//Layout = "_MenuLayout";
+}
+@* 
+<link href="../assets/plugins/bootstrap-sweetalert/sweetalert.css" rel="stylesheet" />
+ *@
+<!-- begin #page-container -->
+@*<div id="page-container" class="fade page-sidebar-fixed page-header-fixed pt-1">*@
+
+<!-- begin #content -->
+<div id="content" class="content mt-4">
+	<!-- begin breadcrumb -->
+	<ol class="breadcrumb pull-right">
+		<li class="breadcrumb-item"><a href="/Supervisor/Home/Index">Home</a></li>
+		<li class="breadcrumb-item active">Approve Transaction</li>
+	</ol>
+	<!-- end breadcrumb -->
+	<!-- begin row -->
+	<div class="row mt-5">
+		<div class="col-lg-2"></div>
+		<div class="col-lg-8">
+			<!-- begin panel -->
+			<div class="panel panel-inverse" data-sortable-id="form-stuff-1">
+				<!-- begin panel-heading -->
+				<div class="panel-heading">
+					<div class="panel-heading-btn">
+					</div>
+					<h4 class="panel-title">Approve Transaction</h4>
+				</div>
+				<!-- end panel-heading -->
+				<!-- begin panel-body -->
+				<div class="panel-body">
+					<form id="makePaymentForm" action="/authtrxn" method="post">
+						@Html.HiddenFor(t => t.RequestToken)
+						@Html.HiddenFor(t=>t.TransactionId)
+						<div class="form-group row m-b-15">
+ 
+							<label class="col-form-label col-md-3" style="text-align:right;">Payer ID</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="payerID" name="payerID" asp-for="PayerID" readonly />
+							</div>
+						</div>
+						<div class="form-group row m-b-15">
+
+							<label class="col-form-label col-md-3" style="text-align:right;">Payer Name</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="payerName" name="payerName" asp-for="PayerNames" readonly />
+							</div>
+						</div>
+						
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Payment / Bill Reference</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="billReferenceNo" name="billReferenceNo" asp-for="BillReferenceNo" readonly />
+							</div>
+						</div>
+						 <div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Bill Type</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="billType" name="billType" asp-for="BillType" readonly />
+							</div>
+						</div>
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Currency</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="currencyCode" name="currencyCode" asp-for="CurrencyCode" readonly />
+							</div>
+						</div>
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Bill Amount</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="billAmount" name="billAmount" asp-for="BillAmount" readonly />
+							</div>
+						</div>
+
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Amount To Pay</label>
+							<div class="col-md-9">
+								<input type="text" class="form-control m-b-5" id="transactionAmount" name="transactionAmount" asp-for="TransactionAmount" readonly />
+							</div>
+						</div>
+
+						 
+						<div class="form-group row m-b-15">
+						 
+								<label class="col-form-label col-md-3" style="text-align:right;">Description</label>
+
+								<div class="col-md-9">
+									<input type="text" class="form-control m-b-5" id="bankNote" name="bankNote" asp-for="BankNote" />
+								</div>
+							 
+						</div>
+						@if (Model.IsAuthorized == "No")
+						{
+							<div class="form-group row m-b-0">
+
+                                <div class="col-md-9 col-sm-8">
+                                    <button type="button" class="btn btn-primary" id="authTranxn">Authorize Transaction</button>
+                                </div>
+
+                            </div>
+                        }
+                        @if (Model.IsAuthorized == "Yes")
+                        {
+                            @if (Model.PaymentPushed == "No")
+                            {
+                                <div class="form-group row m-b-0">
+
+                                    <div class="col-md-9 col-sm-8">
+                                        <button type="button" class="btn btn-primary" id="pushNotification">Push Notification</button>
+                                    </div>
+
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="form-group row m-b-0">
+
+                                    <div class="col-md-9 col-sm-8">
+                                        <button type="button" class="btn btn-primary" id="printReceipt">Print Receipt</button>
+                                    </div>
+
+                                </div>
+                            }
+                        }
+                        @if (Model.TransactionStatus == "NEW")
+                        {
+                        }
+
+                    </form>
+
+                </div>
+                <!-- end panel-body -->
+
+            </div>
+            <!-- end panel -->
+        </div>
+        <div class="col-lg-2"></div>
+    </div>
+    <!-- end row -->
+
+</div>
+<!-- end #content -->
+<!-- begin scroll to top btn -->
+<a href="javascript:;" class="btn btn-icon btn-circle btn-success btn-scroll-to-top fade" data-click="scroll-top"><i class="fa fa-angle-up"></i></a>
+<!-- end scroll to top btn -->
+@*</div>*@
+<!-- Loading spinner (customize as needed) -->
+<div id="isBusyIcon" style="display: none;">
+	<div class="spinner-border text-primary" role="status">
+		<span class="visually-hidden">Loading...</span>
+	</div>
+</div>
+
+<script src="../assets/plugins/jquery/jquery-3.6.0.min.js"></script>
+<script type="text/javascript">
+
+	// Function to authorize a payment
+	var authorisePayment = async function (tranxnId, requestToken) {
+		// Input validation
+		if (!tranxnId || !requestToken) {
+			const errorMsg = 'Transaction ID and Request Token are required';
+			Swal.fire("Payment Authorization", errorMsg, "error");
+			
+			return {
+				status: 'Failed',
+				statusMessage: errorMsg
+			};
+		}
+		   // return Json(new { Status = "Success", ReceiptId = receipt.ReceiptID, StatusMessage = "Transaction Authorized!" ,  PushNotified = 1, Authorized = 1, BankOne =  1 });
+		var jsonData = JSON.stringify({
+			"TransactionId": tranxnId,
+			"RequestToken": requestToken
+		});
+
+		try {
+				const response = await $.ajax({
+					url: '/authtrxn',
+					type: 'POST',
+					data: jsonData,
+					contentType: 'application/json',
+					accept: 'application/json'
+				});
+
+				// Handle successful response
+				console.log(response);
+				if (response.status == "Success") {
+					console.log(response.statusMessage);
+					console.log("Success");
+					Swal.fire("Payment Authorization", response.statusMessage, "success");
+					return response;
+				} else {
+					// Handle business logic errors (non-success status)
+					console.log("An Error occurred ");
+					Swal.fire("Payment Authorization", response.statusMessage, "error");
+					return response;
+				}
+		} 
+		catch (error)
+		{
+			// Handle network/server errors
+			const errorMessage = error.responseText || error.statusText || 'Server error occurred';
+
+			Swal.fire("Payment Authorization", errorMessage, "error");
+
+			return {
+				status: 'Failed',
+				statusMessage: errorMessage
+			};
+		}
+	};
+
+		// Function to push a payment notification
+	var pushPaymentNotification = async function (tranxnId) {
+		// Input validation
+		if (!tranxnId) {
+			const errorMsg = 'Transaction ID is required';
+			Swal.fire("Push Notifications", errorMsg, "error");
+			return {
+				status: 'Failed',
+				statusMessage: errorMsg
+			};
+		}
+
+		var jsonData = JSON.stringify({ "transactionId": tranxnId });
+
+		try {
+			const result = await $.ajax({
+				url: '/pushnotification',
+				type: 'POST',
+				data: jsonData,
+				contentType: 'application/json',
+				accept: 'application/json'
+			});
+
+			if (result.status === "Success") {
+				// Show success message first
+				await Swal.fire("Push Notifications", result.statusMessage, "success");
+				return result;
+			} else {
+				Swal.fire("Push Notifications", result.statusMessage, "error");
+				return result;
+			}
+		} catch (error) {
+			console.error('Push notification error:', error);
+
+			const errorMessage = error.responseText || error.statusText || 'Server error occurred';
+			Swal.fire("Push Notifications", errorMessage, "error");
+
+			return {
+				status: 'Failed',
+				statusMessage: errorMessage
+			};
+		}
+	};
+
+	// Change from $(document).one() to a direct binding
+	$('#authTranxn').off('click').on('click', function(e) {
+		e.preventDefault();
+		let $btn = $(this);
+		$btn.prop("disabled", true);
+
+		let tranxnId = $('#TransactionId').val().trim();
+		let requestToken = $('#RequestToken').val().trim();
+
+		Swal.fire({
+			title: "Authorize Transaction",
+			text: "You are about to authorize payment for this transaction! Please confirm.",
+			icon: "warning",
+			showCancelButton: true,
+			confirmButtonText: "Yes, Continue!",
+			cancelButtonText: "No, Cancel",
+		}).then(async (result) => {
+			if (!result.isConfirmed) {
+				$btn.prop("disabled", false);
+				Swal.fire("Cancelled", "Transaction authorization cancelled", "info");
+				return;
+			}
+
+			const swalInstance = Swal.fire({
+				icon: 'info',
+				title: 'Please wait...',
+				allowEscapeKey: false,
+				allowOutsideClick: false,
+				showConfirmButton: false,
+				didOpen: () => {
+					Swal.showLoading();
+				},
+			});
+
+			try
+			{
+				let result = await authorisePayment(tranxnId, requestToken);
+
+				// Successful authorization with all flags set
+				if (result.status === 'Success' && result.authorized === 1 && result.bankOne === 1 && result.pushNotified === 1) {
+					await Swal.fire("Payment Authorization", result.statusMessage, "success");
+					var receiptUrl = "/viewreceipt?receiptId=" + result.receiptId;
+					window.location.replace(receiptUrl);
+				}
+				// Authorization failed but payment was authorized and processed by bank
+				else if (result.status !== 'Success' && result.authorized === 1 && result.bankOne === 1) {
+					await Swal.fire("Authorize Transaction", result.statusMessage, "error");
+
+					let pushStatus = await pushPaymentNotification(tranxnId);
+					if (pushStatus.status !== 'Success') {
+						await Swal.fire("Push Notification", pushStatus.statusMessage, "error");
+					}
+					else if (pushStatus.pushNotified === 1 && pushStatus.authorized === 1) {
+						await Swal.fire("Payment Authorization", "Payment processed successfully", "success");
+						var receiptUrl = "/viewreceipt?receiptId=" + pushStatus.receiptId;
+						window.location.replace(receiptUrl);
+					}
+					else {
+						await Swal.fire("Push Notification", "Unexpected response from push notification", "error");
+					}
+				}
+				// Complete failure case
+				else {
+					await Swal.fire("Payment Authorization", result.statusMessage || "Authorization failed", "error");
+				}
+            } 
+			catch (error) 
+			{
+                //console.error('Error:', error);
+                await Swal.fire("Error", "An unexpected error occurred!", "error");
+            } 
+			finally 
+			{
+                $btn.prop("disabled", false);
+                swalInstance.close();
+			}
+
+		
+		});
+	});
+
+	$('#pushNotification').off('click').on('click', function(e) {
+		e.preventDefault();
+		let $btn = $(this);
+		$btn.prop("disabled", true);
+		let tranxnId = $('#TransactionId').val().trim();
+
+		Swal.fire({
+			title: "Push Notification",
+			text: "You are about to push payment notification for this transaction! Confirm to continue.",
+			icon: "warning",
+			showCancelButton: true,
+			confirmButtonText: "Yes, Continue!",
+			cancelButtonText: "No, Cancel",
+		}).then(async (result) => {
+			if (!result.isConfirmed) {
+				$btn.prop("disabled", false);
+				Swal.fire("Cancelled", "Push notification cancelled", "info");
+				return;
+			}
+
+			const swalInstance = Swal.fire({
+				icon: 'info',
+				title: 'Please wait...',
+				allowEscapeKey: false,
+				allowOutsideClick: false,
+				showConfirmButton: false,
+				didOpen: () => {
+					Swal.showLoading();
+				},
+			});
+
+			try {
+				let reponse = await pushPaymentNotification(tranxnId);
+				if (reponse.status == 'Success') {
+					await Swal.fire("Push Notification", reponse.statusMessage, "success");
+					var receiptUrl ="/viewreceipt?receiptId = " + reponse.receiptId;
+					window.location.replace(receiptUrl);
+				} else {
+					await Swal.fire("Push Notification", status.StatusMessage, "error");
+				}
+			} catch (error) {
+				//console.error('Error:', error);
+				await Swal.fire("Error", "An unexpected error occurred!", "error");
+			} finally {
+				$btn.prop("disabled", false);
+				swalInstance.close();
+			}
+		});
+	});
+
+</script>

@@ -1,0 +1,45 @@
+
+#```plaintext
+# .NET Core
+
+=======
+
+#```plaintext
+# .NET Core
+
+bin/
+obj/
+out/
+    
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Auto-generated files
+*.vspscc
+*.vssscc
+.vscode/
+.vs/
+
+# Packages
+*.nupkg
+*.snupkg
+*.symbols.nupkg
+.nuget/
+packages/
+    
+# Backup & log files
+*.log
+*.bak
+*.swp
+    
+# OS-generated files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+#```
+ 
+

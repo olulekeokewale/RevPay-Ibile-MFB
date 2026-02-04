@@ -1,0 +1,116 @@
+﻿@{
+	@model AuditViewModel
+	ViewData["Title"] = "View Audit Record";
+}
+
+<!-- begin #page-container -->
+@*<div id="page-container" class="fade page-sidebar-fixed page-header-fixed pt-1">*@
+
+<!-- begin #content -->
+<div id="content" class="content mt-4">
+	<!-- begin breadcrumb -->
+	<ol class="breadcrumb pull-right">
+		<li class="breadcrumb-item"><a href="/audittrail">Home</a></li>
+		<li class="breadcrumb-item active">Audit Record</li>
+	</ol>
+	<!-- end breadcrumb -->
+	<!-- begin row -->
+	<div class="row mt-5">
+		<div class="col-lg-2"></div>
+		<div class="col-lg-8">
+			<!-- begin panel -->
+			<div class="panel panel-inverse" data-sortable-id="form-stuff-1">
+				<!-- begin panel-heading -->
+				<div class="panel-heading">
+					<div class="panel-heading-btn">
+					</div>
+					<h4 class="panel-title">Audit Record </h4>
+				</div>
+				<!-- end panel-heading -->
+				<!-- begin panel-body -->
+				<div class="panel-body">
+
+					<form id="add-new-user">
+						@Html.HiddenFor(m => m.Id)
+						<div class="form-group row">
+
+							<div class="form-group  col-md-6">
+								<label class="col-form-label col-md-12">User Full Name</label>
+								<div class="col-md-12">
+									<input class="form-control m-b-5" asp-for="UserFullname" id="fullNames" />
+								</div>
+							</div>
+							<div class="form-group  col-md-6">
+								<label class="col-form-label col-md-12">Action Name</label>
+								<div class="col-md-12">
+									<input class="form-control m-b-5" asp-for="ActionName" id="actionName" />
+								</div>
+							</div>
+							<div class="form-group  col-md-6">
+								<label class="col-form-label col-md-12">Controller Name </label>
+								<div class="col-md-12">
+									<input class="form-control m-b-5" asp-for="ControllerName" id="controllerName" />
+								</div>
+							</div>
+							<div class="form-group  col-md-6">
+								<label class="col-form-label col-md-12">Entity Name  </label>
+								<div class="col-md-12">
+									<input class="form-control m-b-5" asp-for="EntityName" id="entityName" />
+								</div>
+							</div>
+
+							<div class="form-group  col-md-6">
+								<label class="col-form-label col-md-12">New Value  </label>
+								<div class="col-md-12">
+									<input class="form-control m-b-5" asp-for="NewValue" id="newValue" />
+								</div>
+							</div>
+							<div class="form-group  col-md-6">
+								<label class="col-form-label col-md-12">Action Date   </label>
+								<div class="col-md-12">
+									<input class="form-control m-b-5" asp-for="Created" id="created" />
+								</div>
+							</div>
+
+						</div>
+
+						<hr />
+
+						<div class="row" id="demo" style="display:block">
+							<div class="form-group row m-b-0">
+								<div class="col-md-9 col-sm-8 ml-4">
+									<button type="button" class="btn btn-warning"><a href="/audittrail" style=" color:#fff; text-decoration:none;">Go Back</a></button>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+				<!-- end panel-body -->
+
+			</div>
+			<!-- end panel -->
+		</div>
+		<div class="col-lg-2"></div>
+	</div>
+	<!-- end row -->
+</div>
+<!-- end #content -->
+<!-- begin scroll to top btn -->
+<a href="javascript:;" class="btn btn-icon btn-circle btn-success btn-scroll-to-top fade" data-click="scroll-top"><i class="fa fa-angle-up"></i></a>
+<!-- end scroll to top btn -->
+@*</div>*@
+<!-- end page container -->
+
+<script src="../assets/plugins/jquery/jquery-3.6.0.min.js"></script>
+<script src="../assets/plugins/jquery-validation/jquery.validate.min.js"></script>
+<script type="text/javascript">
+
+	$(function () {
+
+
+
+	});
+
+</script>
+
+

@@ -1,0 +1,197 @@
+﻿@{
+    ViewData["Title"] = "Users Management";
+
+}
+
+<style>
+    /* Make buttons green */
+    .dt-button {
+        background-color: #28a745 !important; /* Green background */
+        color: #fff !important; /* White text */
+        border: none !important; /* Remove borders */
+        border-radius: 5px; /* Rounded corners */
+        padding: 8px 12px; /* Add padding */
+    }
+
+        .dt-button:hover {
+            background-color: #f59c1a !important; /* Darker green on hover */
+            color: #fff !important;
+        }
+</style>
+
+<!-- begin #content -->
+<div id="content" class="content">
+    <!-- begin breadcrumb -->
+    <ol class="breadcrumb pull-right">
+        <li class="breadcrumb-item"><a href="/admin">Home</a></li>
+        <li class="breadcrumb-item active">Users</li>
+    </ol>
+    <!-- end breadcrumb -->
+    <!-- begin row -->
+    <!-- begin row -->
+    <div class="row mt-5">
+        <div class="col-lg-12">
+            <!-- begin panel -->
+            <div class="panel panel-inverse" data-sortable-id="form-stuff-1">
+                <!-- begin panel-heading -->
+                <div class="panel-heading">
+                    <div class="panel-heading-btn">
+                    </div>
+                    <h4 class="panel-title">Users Management</h4>
+                </div>
+                <!-- end panel-heading -->
+                <!-- begin panel-body -->
+                <div class="panel-body">
+                    <div class="panel-header">
+                        <div class="row" id="demo" style="display:block">
+                            <div class="form-group row m-b-0">
+
+                                <div class="col-md-9 col-sm-8 mb-3 ml-2">
+                                    <a class="btn btn-primary" id="submitUpdateUser" href="/adduser"> Add User</a>
+                                </div>
+                            </div>
+                        </div>
+                        <table id="data-table-roles" class="table table-striped table-bordered">
+                        </table>
+                    </div>
+                    <!-- end panel-body -->
+
+                </div>
+                <!-- end panel -->
+            </div>
+        </div>
+        <!-- end row -->
+    </div>
+    <!-- end #content -->
+    <!-- begin scroll to top btn -->
+    <a href="javascript:;" class="btn btn-icon btn-circle btn-success btn-scroll-to-top fade" data-click="scroll-top"><i class="fa fa-angle-up"></i></a>
+    <!-- end scroll to top btn -->
+    <!-- begin scroll to top btn -->
+    <a href="javascript:;" class="btn btn-icon btn-circle btn-success btn-scroll-to-top fade" data-click="scroll-top"><i class="fa fa-angle-up"></i></a>
+    <!-- end scroll to top btn -->
+
+    <script src="../assets/plugins/jquery/jquery-3.6.0.min.js"></script>
+    <script src="../assets/plugins/bootstrap-sweetalert/sweetalert.min.js"></script>
+    <script type="text/javascript">
+        var billList;
+
+        getUserRoles = function () {
+
+            if (billList != null)
+                billList.destroy();
+
+            var actionUrl = '@Url.Action("GetUsers", "AdminActivity", new { area = "Admin" })';//'/teller/Billings/GetBills',//
+            billList = $('#data-table-roles').DataTable({
+                "serverSide": true,
+                "processing": true,
+                "dom": 'Bfrtip',
+                buttons: [
+
+                    {
+                        // extend: 'excelHtml5',
+                        // text: '<i class="fa fa-file-excel-o fa-lg" style="color:green"></i>',
+                        // className: 'btn btn-default',
+                        extend: 'excel',
+                        text: '<i class="fas fa-file-excel"></i> Excel', // Font Awesome icon
+                        titleAttr: 'Export as Excel',
+                        pageSize: 'LEGAL',
+                        orientation: 'landscape',
+                        exportOptions: {
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7]
+                        }
+
+                    },
+                    {
+                        // extend: 'pdfHtml5',
+                        // text: '<i class="fa fa-file-pdf-o fa-lg" style="color:red"></i>',
+                        // className: 'btn btn-default',
+                        extend: 'pdf',
+                        text: '<i class="fas fa-file-pdf"></i> PDF', // Font Awesome icon
+                        titleAttr: 'Export as PDF',
+                        pageSize: 'LEGAL',
+                        orientation: 'landscape',
+                        exportOptions: {
+                            columns: [0, 1, 2, 3, 4, 5, 6, 7]
+                        }
+
+                    },
+                {
+                    extend: 'print',
+                    text: '<i class="fas fa-print"></i> Print', // Font Awesome icon
+                    titleAttr: 'Print table',
+                    pageSize: 'LEGAL',
+                    orientation: 'landscape',
+                    exportOptions: {
+                        columns: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+                    }
+
+                }
+
+
+                ],
+
+                scrollX: true,
+                scrollCollapse: true,
+                "ajax": {
+                    "url": actionUrl,
+                    "type": 'POST',
+                    // "data": function (data) {
+
+                    //     // data.yearId = yearId;
+                    //     // data.taxPayerId = payerId;
+                    // }
+                },
+                fixedColumns: true, 
+                "columns": [
+
+                    { "data": "sNo", "title": "S.N", "searchable": false, "width": 50, "sortable": false },
+                    { "data": "userName", "title": "User Name", "searchable": true, "width": 120, "sortable": true },
+                    { "data": "surname", "title": "Surname", "searchable": true, "width": 120 },
+                    { "data": "firstname", "title": "Firstname", "searchable": true, "width": 120 },
+                    { "data": "middlename", "title": "Middlename", "searchable": true, "width": 120 },
+                    { "data": "email", "title": "Email Address", "searchable": true, "width": 120 },
+                    { "data": "phoneNumber", "title": "Phone Number", "searchable": true, "width": 120 },
+                    { "data": "isSystemAccount", "title": "Is System User", "searchable": true, "width": 80 },
+                    { "data": "active", "title": "Is Active ", "searchable": true, "width": 80 },
+                    { "data": "created", "title": "Date Created", "searchable": true, "width": 100 },
+                    { "data": "updated", "title": "Date Last Modified", "searchable": false, "width": 100 },
+                    { "data": "createdBy", "title": "Created By", "searchable": false, "width": 100 },
+                    { "data": "lastModifiedBy", "title": "Last Modified By", "searchable": false, "width": 100 },
+
+                    {
+                        "data": null,
+                        "searchable": false,
+                        "sortable": false,
+                        "render": function (o) {
+                            var viewUserUrl = "@Url.Action("ViewUser", "AdminActivity")?id=" + o.id + "";
+                            return '<a href=\"' + viewUserUrl + '\" class=\"btn btn-info \"  id="viewUserId">View User</a>';
+
+
+                        }
+                    },
+
+
+                ],
+
+
+
+
+
+                "lengthMenu": [[20, 25, 50, 100], [20, 25, 50, 100]],
+            });
+
+
+
+        }
+
+        $(function () {
+
+
+
+            getUserRoles();
+
+        });
+
+    </script>
+
+

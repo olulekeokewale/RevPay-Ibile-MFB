@@ -1,0 +1,566 @@
+﻿@{
+	@model UserViewModel
+	ViewData["Title"] = "User Detail";
+}
+
+<!-- begin #page-container -->
+@*<div id="page-container" class="fade page-sidebar-fixed page-header-fixed pt-1">*@
+
+<!-- begin #content -->
+<div id="content" class="content mt-4">
+	<!-- begin breadcrumb -->
+	<ol class="breadcrumb pull-right">
+		<li class="breadcrumb-item"><a href="/admin">Home</a></li>
+		<li class="breadcrumb-item active">User Detail</li>
+	</ol>
+	<!-- end breadcrumb -->
+	<!-- begin row -->
+	<div class="row mt-5">
+		<div class="col-lg-2"></div>
+		<div class="col-lg-8">
+			<!-- begin panel -->
+			<div class="panel panel-inverse" data-sortable-id="form-stuff-1">
+				<!-- begin panel-heading -->
+				<div class="panel-heading">
+					<div class="panel-heading-btn">
+					</div>
+					<h4 class="panel-title">View User Detail </h4>
+				</div>
+				<!-- end panel-heading -->
+				<!-- begin panel-body -->
+				<div class="panel-body">
+
+					<form>
+						@Html.HiddenFor(m => m.Id)
+						<div class="form-group row m-b-15">
+
+							<div class="form-group  col-md-4">
+								<label class="col-form-label col-md-12">User Name</label>
+								<div class="col-md-12">
+									<input class="form-control m-b-5" asp-for="UserName" id="userName" disabled />
+								</div>
+							</div>
+							<div class="form-group  col-md-8">
+							</div>
+
+						</div>
+
+
+						@* With the search functionality being in the dropdown *@
+
+						<div class="row  m-b-15">
+							<div class="form-group  col-md-4">
+								<label class="col-form-label col-md-12">Surname</label>
+								<div class="col-md-12">
+									<input class="form-control m-b-5" asp-for="Surname" id="surname" disabled />
+								</div>
+							</div>
+
+
+							<div class="form-group  col-md-4">
+								<label class="col-form-label col-md-12">Firstname</label>
+								<div class="col-md-12">
+
+									<input class="form-control m-b-12" asp-for="Firstname" id="firstname" disabled />
+
+								</div>
+							</div>
+
+
+							<div class="form-group  col-md-4">
+								<label class="col-form-label col-md-12">Middlename</label>
+								<div class="col-md-12">
+
+									<input class="form-control m-b-5" asp-for="Middlename" id="middlename" disabled />
+
+								</div>
+							</div>
+						</div>
+						<div class="row  m-b-15">
+							<div class="form-group  col-md-4">
+								<label class="col-form-label col-md-12">System Name</label>
+								<div class="col-md-12">
+									<input class="form-control m-b-5" asp-for="SystemName" id="systemName" disabled />
+								</div>
+							</div>
+
+
+							<div class="form-group  col-md-4">
+								<label class="col-form-label col-md-12">Email</label>
+								<div class="col-md-12">
+
+									<input class="form-control m-b-5" asp-for="Email" id="email" disabled />
+
+								</div>
+							</div>
+
+
+							<div class="form-group  col-md-4">
+								<label class="col-form-label col-md-12">Normalized Email</label>
+								<div class="col-md-12">
+
+									<input class="form-control m-b-5" asp-for="NormalizedEmail" id="normalizedEmail" disabled />
+
+								</div>
+							</div>
+						</div>
+
+
+						<div class="row  m-b-15">
+							<div class="form-group  col-md-4">
+								<label class="col-form-label col-md-12">Is Active</label>
+								<div class="col-md-12">
+									<input class="form-control m-b-5" asp-for="Active" id="active" disabled />
+								</div>
+							</div>
+
+
+							<div class="form-group  col-md-4">
+								<label class="col-form-label col-md-12">Is Locked Out</label>
+								<div class="col-md-12">
+
+									<input class="form-control m-b-5" asp-for="LockedOut" id="lockedOut" disabled />
+
+								</div>
+							</div>
+
+
+
+							<div class="form-group  col-md-4">
+								<label class="col-form-label col-md-12">Is Deleted</label>
+								<div class="col-md-12">
+
+									<input class="form-control m-b-5" asp-for="Deleted" id="deleted" disabled />
+
+								</div>
+							</div>
+						</div>
+
+						<hr />
+						<div class="row  m-b-15">
+							<div class="form-group  col-md-4">
+								<label class="col-form-label col-md-12">Last Activity Date</label>
+								<div class="col-md-12">
+									<input class="form-control m-b-5" asp-for="LastActivityDate" id="lastActivityDate" disabled />
+								</div>
+							</div>
+
+
+							<div class="form-group  col-md-4">
+								<label class="col-form-label col-md-12">Last Login Date Utc</label>
+								<div class="col-md-12">
+
+									<input class="form-control m-b-5" asp-for="LastLoginDateUtc" id="lastLoginDateUtc" disabled />
+
+								</div>
+							</div>
+
+
+
+							<div class="form-group  col-md-4">
+								<label class="col-form-label col-md-12" >Last IP Address</label>
+								<div class="col-md-12">
+
+									<input class="form-control m-b-5" asp-for="LastIpAddress" id="lastIpAddress" disabled />
+
+								</div>
+							</div>
+						</div>
+						<hr />
+
+						<div class="row  m-b-15">
+
+
+
+							<div class="form-group  col-md-4">
+								<label class="col-form-label col-md-12" style="text-align:right;">User Role</label>
+								<div class="col-md-12">
+									<input class="form-control m-b-5" asp-for="RoleName" id="roleName" disabled />
+ 
+
+								</div>
+							</div>
+						</div>
+						<hr />
+						<div class="row  m-b-15">
+							<div class="form-group  col-md-4">
+								<label class="col-form-label col-md-12">Branch</label>
+								<div class="col-md-12">
+									<input class="form-control m-b-5" asp-for="BranchName" id="branchName" disabled />
+	
+								</div>
+							</div>
+							<div class="form-group  col-md-4">
+								<label class="col-form-label col-md-12">Teller ID</label>
+								<div class="col-md-12">
+									<input class="form-control m-b-5" asp-for="TellerId" id="tellerId" disabled />
+								</div>
+							</div>
+							<div class="form-group  col-md-4">
+								<label class="col-form-label col-md-12">Teller's Limit</label>
+								<div class="col-md-12">
+									<input class="form-control m-b-5" asp-for="TellerLimitStr" id="tellerLimitStr" disabled />
+								</div>
+							</div>
+
+						</div>
+
+					 
+						<hr />
+						<div class="row" id="demo" style="display:block">
+							<div class="form-group row m-b-0">
+
+
+								<div class="col-md-9 col-sm-8">
+									<button type="button" class="btn btn-primary ml-2"> <i class="fas fa-edit"></i> <a href="/edituser?id=@Model.Id" style=" color:#fff; text-decoration:none;">Edit User</a></button>
+									<button type="button" class="btn btn-warning" id="unlockUser"> <i class="fas fa-unlock"></i>Unlock User </button>
+									<button type="button" class="btn btn-danger" id="lockUser"> <i class="fas fa-lock"></i>Lock User </button>
+									<button type="button" class="btn btn-danger" id="deleteUser"> <i class="fas fa-trash"></i>Delete User </button>
+									<button type="button" class="btn btn-info"><i class="fas fa-arrow-left"></i><a href="/users" style=" color:#fff; text-decoration:none;">Go Back</a></button>
+								</div>
+
+
+								<div class="col-md-3 col-sm-2">
+
+									<button type="button" class="btn btn-primary" id="assignRole"><i class="fas fa-user-cog"></i> Assign User Role</button>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+				<!-- end panel-body -->
+
+			</div>
+			<!-- end panel -->
+		</div>
+		<div class="col-lg-2"></div>
+	</div>
+	<!-- end row -->
+</div>
+<!-- end #content -->
+<!-- begin scroll to top btn -->
+<a href="javascript:;" class="btn btn-icon btn-circle btn-success btn-scroll-to-top fade" data-click="scroll-top"><i class="fa fa-angle-up"></i></a>
+<!-- end scroll to top btn -->
+@*</div>*@
+<!-- end page container -->
+
+<script src="../assets/plugins/jquery/jquery-3.6.0.min.js"></script>
+
+<script type="text/javascript">
+
+	var response = {
+		Status: '',
+		StatusMessage: ''
+	};
+
+	var submitUnlockUser = async function (userId) {
+
+		var jsonData = {
+
+			"Id": userId
+		};
+		jsonData = JSON.stringify(jsonData);
+
+
+		try {
+			const result = await $.ajax({
+				url: '/unlockuser',
+				type: 'POST',
+				data: jsonData,
+				contentType: 'application/json',
+				accept: 'application/json'
+			});
+
+			if (result.success == true) {
+				response.Status = 'Success';
+				response.StatusMessage = result.message;
+			} else {
+
+				response.Status = 'Failed';
+				response.StatusMessage = result.message;
+			}
+		} catch (error) {
+			console.log('Error:', error.statusText);
+			response.Status = 'Failed';
+			response.StatusMessage = error.statusText;
+		}
+
+		return response;
+
+
+	}
+
+	var submitDeleteUser = async function (userId) {
+
+		var jsonData = {
+
+			"Id": userId
+		};
+		jsonData = JSON.stringify(jsonData);
+
+
+		try {
+			const result = await $.ajax({
+				url: '/deleteuser',
+				type: 'POST',
+				data: jsonData,
+				contentType: 'application/json',
+				accept: 'application/json'
+			});
+
+			if (result.success == true) {
+				response.Status = 'Success';
+				response.StatusMessage = result.message;
+			} else {
+
+				response.Status = 'Failed';
+				response.StatusMessage = result.message;
+			}
+		} catch (error) {
+			console.log('Error:', error.statusText);
+			response.Status = 'Failed';
+			response.StatusMessage = error.statusText;
+		}
+
+		return response;
+
+
+	}
+
+	var submitLockUser = async function (userId) {
+
+		var jsonData = {
+
+			"Id": userId
+		};
+		jsonData = JSON.stringify(jsonData);
+
+
+		try {
+			const result = await $.ajax({
+				url: '/lockuser',
+				type: 'POST',
+				data: jsonData,
+				contentType: 'application/json',
+				accept: 'application/json'
+			});
+
+			if (result.success == true) {
+				response.Status = 'Success';
+				response.StatusMessage = result.message;
+			} else {
+
+				response.Status = 'Failed';
+				response.StatusMessage = result.message;
+			}
+		} catch (error) {
+			console.log('Error:', error.statusText);
+			response.Status = 'Failed';
+			response.StatusMessage = error.statusText;
+		}
+
+		return response;
+
+
+	}
+
+	$(function () {
+
+		$('#unlockUser').click(function (e) {
+			e.preventDefault();
+			$(this).prop('disabled', true);
+			Swal.fire({
+				title: "Unlock User",
+				text: "You are about to unlock a user. Please, confirm you want to continue?",
+				icon: "warning", // Changed from type to icon
+				showCancelButton: true,
+				confirmButtonText: "Yes, Continue!",
+				cancelButtonText: "No, please cancel!",
+			}).then(async (result) => {
+				if (result.isConfirmed) {
+					Swal.fire({
+						icon: 'info',
+						title: 'Please wait...',
+						allowEscapeKey: false,
+						allowOutsideClick: false,
+						showConfirmButton: false,
+						willOpen: () => {
+							Swal.showLoading();
+						},
+					});
+					// User confirmed the action
+					var userId = $('#Id').val();
+
+					try {
+						const status = await submitUnlockUser(userId);
+
+						if (status.Status === 'Success') { 
+							
+							Swal.fire("Unlock User", "User unlocked successfully...", "success"); 
+							const transUrl = '/users'; 
+							setTimeout(() => {
+								window.location.replace(transUrl);
+							}, 5000); // Adjust the timeout as needed
+						} else {
+							Swal.fire("Unlock User", status.StatusMessage, "error");
+						}
+					} catch (error) {
+						console.error('Error:', error);
+						Swal.fire("Error", "An unexpected error occurred while unlocking the user.", "error");
+					}
+				} else {
+					// User clicked "No, please cancel!"
+					Swal.fire("Cancelled", "User  unlocking cancelled", "info");
+				}
+			});
+
+		});
+
+		$('#deleteUser').click(function (e) {
+			e.preventDefault();
+			$(this).prop('disabled', true);
+			Swal.fire({
+				title: "Delete User",
+				text: "You are about to delete a user. Please, confirm you want to continue?",
+				icon: "warning", // Changed from type to icon
+				showCancelButton: true,
+				confirmButtonText: "Yes, Continue!",
+				cancelButtonText: "No, please cancel!",
+			}).then(async (result) => {
+				if (result.isConfirmed) {
+					Swal.fire({
+						icon: 'info',
+						title: 'Please wait...',
+						allowEscapeKey: false,
+						allowOutsideClick: false,
+						showConfirmButton: false,
+						willOpen: () => {
+							Swal.showLoading();
+						},
+					});
+					// User confirmed the action
+					var userId = $('#Id').val();
+
+					try {
+						const status = await submitDeleteUser(userId);
+						if (status.Status === 'Success') {
+
+							Swal.fire("Delete User", "User  deleted successfully...", "success");  
+							setTimeout(() => {
+								window.location.replace(transUrl);
+							}, 5000); // Adjust the timeout as needed
+
+						} else {
+							Swal.fire("Delete User", status.StatusMessage, "error");
+							$(this).prop('disabled', false);
+						}
+					} catch (error) {
+						console.error('Error:', error);
+						Swal.fire("Error", "An unexpected error occurred while deleting the user.", "error");
+						$(this).prop('disabled', false);
+					}
+				} else {
+					// User clicked "No, please cancel!"
+					Swal.fire("Cancelled", "User  deletion cancelled", "info");
+					$(this).prop('disabled', false);
+				}
+			});
+		});
+
+		$('#assignRole').click(function (e) {
+			e.preventDefault();
+
+			$(this).prop('disabled', true);
+			Swal.fire({
+				title: "Assign User Role",
+				text: "You are about to assign/modify a user role. Please, confirm you want to continue?",
+				icon: "warning", // Changed from type to icon
+				showCancelButton: true,
+				confirmButtonText: "Yes, Continue!",
+				cancelButtonText: "No, please cancel!",
+			}).then((result) => {
+				if (result.isConfirmed) {
+					Swal.fire({
+						icon: 'info',
+						title: 'Please wait...',
+						allowEscapeKey: false,
+						allowOutsideClick: false,
+						showConfirmButton: false,
+						willOpen: () => {
+							Swal.showLoading();
+						},
+					});
+					// User confirmed the action
+					var userId = $('#Id').val();
+					const transUrl = '/assignuserrole?id=' + userId;
+					window.location.replace(transUrl);
+				} else {
+					// User clicked "No, please cancel!"
+					Swal.fire("Cancelled", "User  Role Modification/Assignment cancelled", "info");
+					$(this).prop('disabled', false);
+				}
+			});
+			$(this).prop('disabled', false);
+		});
+
+		$('#lockUser').click(function (e) {
+			e.preventDefault();
+			console.log('Unlock User button clicked');
+			e.preventDefault();
+			$(this).prop('disabled', true);
+			Swal.fire({
+				title: "Lock User",
+				text: "You are about to lock a user. Please, confirm you want to continue?",
+				icon: "warning", // Changed from type to icon
+				showCancelButton: true,
+				confirmButtonText: "Yes, Continue!",
+				cancelButtonText: "No, please cancel!",
+			}).then(async (result) => {
+				if (result.isConfirmed) {
+					Swal.fire({
+						icon: 'info',
+						title: 'Please wait...',
+						allowEscapeKey: false,
+						allowOutsideClick: false,
+						showConfirmButton: false,
+						willOpen: () => {
+							Swal.showLoading();
+						},
+					});
+					// User confirmed the action
+					var userId = $('#Id').val();
+
+					try {
+						const status = await submitLockUser(userId);
+						if (status.Status === 'Success') { 
+
+							const transUrl = '/users';
+
+							Swal.fire("Lock User", "User  locked successfully...", "success");
+							// Simulate a delay for the operation (e.g., AJAX call)
+							setTimeout(() => { 
+								window.location.replace(transUrl);
+							}, 5000); // Adjust the timeout as needed
+						} else {
+							Swal.fire("Lock User", status.StatusMessage, "error");
+							$(this).prop('disabled', false);
+						}
+					} catch (error) {
+						console.log('Error:', error);
+						Swal.fire("Error", "An unexpected error occurred while locking the user.", "error");
+
+						$(this).prop('disabled', false);
+					}
+				} else {
+					// User clicked "No, please cancel!"
+					Swal.fire("Cancelled", "User  locking cancelled", "info");
+				}
+			});
+
+		});
+
+	});
+
+</script>
+
+

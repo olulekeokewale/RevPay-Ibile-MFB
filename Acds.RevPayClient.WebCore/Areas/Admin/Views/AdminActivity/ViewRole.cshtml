@@ -1,0 +1,116 @@
+﻿@{
+	@model RoleViewModel
+	ViewData["Title"] = "Role";
+}
+
+<!-- begin #page-container -->
+@*<div id="page-container" class="fade page-sidebar-fixed page-header-fixed pt-1">*@
+
+<!-- begin #content -->
+<div id="content" class="content mt-4">
+	<!-- begin breadcrumb -->
+	<ol class="breadcrumb pull-right">
+		<li class="breadcrumb-item"><a href="/admin">Home</a></li>
+		<li class="breadcrumb-item active">Role Detail</li>
+	</ol>
+	<!-- end breadcrumb -->
+	<!-- begin row -->
+	<div class="row mt-5">
+		<div class="col-lg-2"></div>
+		<div class="col-lg-8">
+			<!-- begin panel -->
+			<div class="panel panel-inverse" data-sortable-id="form-stuff-1">
+				<!-- begin panel-heading -->
+				<div class="panel-heading">
+					<div class="panel-heading-btn">
+					</div>
+					<h4 class="panel-title">View Role </h4>
+				</div>
+				<!-- end panel-heading -->
+				<!-- begin panel-body -->
+				<div class="panel-body">
+
+					<form>
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">RoleName</label>
+							<div class="col-md-9">
+								<input class="form-control m-b-5" asp-for="RoleName" id="roleName" disabled />
+							</div>
+						</div>
+
+
+						@* With the search functionality being in the dropdown *@
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Module</label>
+							<div class="col-md-9">
+								<input class="form-control m-b-5" asp-for="AreaName" id="areaName" disabled />
+							</div>
+						</div>
+
+
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Description</label>
+							<div class="col-md-9">
+
+								<input class="form-control m-b-5" asp-for="Description" id="description" disabled />
+
+							</div>
+						</div>
+
+
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">IsSystemRole</label>
+							<div class="col-md-9">
+
+								<input class="form-control m-b-5" asp-for="IsSystemRole" id="isSystemRole" disabled />
+
+							</div>
+						</div>
+						<div class="form-group row m-b-15">
+							<label class="col-form-label col-md-3" style="text-align:right;">Active</label>
+							<div class="col-md-9">
+								<input class="form-control m-b-5" asp-for="Active" id="active" disabled />
+							</div>
+						</div>
+
+						<div class="row" id="demo" style="display:block">
+							<div class="form-group row m-b-0">
+
+								<label class="col-md-3 col-sm-4 col-form-label">&nbsp;</label>
+								<div class="col-md-9 col-sm-8">
+									<button type="button" class="btn btn-primary"><a href="/editrole?id=@Model.Id" style=" color:#fff; text-decoration:none;">Edit Role</a></button>
+									<button type="button" class="btn btn-warning"><a href="/roles" style=" color:#fff; text-decoration:none;">Go Back</a></button>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+				<!-- end panel-body -->
+
+			</div>
+			<!-- end panel -->
+		</div>
+		<div class="col-lg-2"></div>
+	</div>
+	<!-- end row -->
+</div>
+<!-- end #content -->
+<!-- begin scroll to top btn -->
+<a href="javascript:;" class="btn btn-icon btn-circle btn-success btn-scroll-to-top fade" data-click="scroll-top"><i class="fa fa-angle-up"></i></a>
+<!-- end scroll to top btn -->
+@*</div>*@
+<!-- end page container -->
+
+<script src="../assets/plugins/jquery/jquery-3.6.0.min.js"></script>
+
+<script type="text/javascript">
+
+	$(function () {
+
+	 
+
+	});
+
+</script>
+
+

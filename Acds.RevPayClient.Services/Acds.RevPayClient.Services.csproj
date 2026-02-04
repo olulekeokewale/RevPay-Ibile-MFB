@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Linq.Dynamic.Core" Version="1.7.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Acds.Core\Acds.Core.csproj" />
+    <ProjectReference Include="..\Acds.RevPayClient.DataAccess\Acds.RevPayClient.DataAccess.csproj" />
+    <ProjectReference Include="..\Acds.RevPayClient.Domain\Acds.RevPayClient.Domain.csproj" />
+    <ProjectReference Include="..\Acds.RevPayClient.Qore\Acds.RevPayClient.Qore.csproj" />
+    <ProjectReference Include="..\Acds.RevPayClient.RevPayApis\Acds.RevPayClient.RevPayApis.csproj" />
+  </ItemGroup>
+
+</Project>

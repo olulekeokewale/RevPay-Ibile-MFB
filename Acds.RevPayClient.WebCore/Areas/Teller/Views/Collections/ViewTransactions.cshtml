@@ -1,0 +1,406 @@
+﻿@{
+    var userFullNames = User.FindFirst(c => c.Type == ClaimTypes.GivenName)?.Value;
+    var userRole = User.FindFirst(c => c.Type == ClaimTypes.Dsa)?.Value;
+} 
+<style>
+    /* Make buttons green */
+    .dt-button {
+        background-color: #28a745 !important; /* Green background */
+        color: #fff !important; /* White text */
+        border: none !important; /* Remove borders */
+        border-radius: 5px; /* Rounded corners */
+        padding: 8px 12px; /* Add padding */
+    }
+
+        .dt-button:hover {
+            background-color: #f59c1a !important; /* Darker green on hover */
+            color: #fff !important;
+        }
+</style>
+ 
+<!-- begin #page-container -->
+@*<div id="page-container" class="fade page-sidebar-fixed page-header-fixed pt-1">*@
+    <!-- begin #content -->
+<div id="content" class="content mt-4">
+        <!-- begin breadcrumb -->
+        <ol class="breadcrumb pull-right">
+            <li class="breadcrumb-item"><a href="/teller">Home</a></li>
+            <li class="breadcrumb-item active">List of Bills</li>
+        </ol>
+        <!-- BEGIN EXAMPLE TABLE PORTLET-->
+        <div class="portlet light">
+            <div class="portlet-title">
+                <div class="caption font-dark">
+                    <i class="icon-settings font-dark"></i>
+                    <span class="caption-subject bold uppercase"> Collections</span>
+                </div>
+
+
+            </div>
+            <!-- end breadcrumb -->
+            <!-- begin row -->
+            <div class="row mt-5">
+
+                <!-- begin panel -->
+                <div class="panel panel-inverse" data-sortable-id="form-stuff-1">
+                    <!-- begin panel-heading -->
+                    <div class="panel-heading">
+                        <div class="panel-heading-btn">
+                        </div>
+                        <h4 class="panel-title">Collections</h4>
+                    </div>
+                    <!-- end panel-heading -->
+                    <!-- begin panel-body -->
+                    <div class="panel-body">
+                        <table id="collections-table" class="table table-striped table-bordered  table-responsive" style="width:100%;">
+                        </table>
+                    </div>
+                    <!-- end panel-body -->
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- END EXAMPLE TABLE PORTLET-->
+    </div>
+<script src="../assets/plugins/jquery/jquery-3.6.0.min.js"></script>
+<script type="text/javascript">
+    var collectionList;
+
+    var pushPaymentNotification = async function (tranxnId) {
+        const result = await Swal.fire({
+            title: "Push Notification",
+            text: "You are about to push payment notification for this transaction! Please, confirm you want to continue?",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Yes, Continue!",
+            cancelButtonText: "No, please cancel!",
+        });
+
+        if (!result.isConfirmed) {
+            Swal.fire("Cancelled", "Push notification cancelled", "info");
+            $("#pushNotification").prop("disabled", false);
+            return;
+        }
+
+        Swal.fire({
+            icon: 'info',
+            title: 'Please wait...',
+            allowEscapeKey: false,
+            allowOutsideClick: false,
+            showConfirmButton: false,
+            willOpen: () => {
+                Swal.showLoading();
+            },
+        });
+
+        var jsonData = JSON.stringify({ "transactionId": tranxnId });
+
+        try {
+            const response = await $.ajax({
+                url: '/pushnotification',
+                type: 'POST',
+                data: jsonData,
+                contentType: 'application/json',
+                dataType: 'json'
+            });
+
+            if (response.status === "Success") {
+                Swal.fire("Push Notification", response.statusMessage, "success");
+                var receiptUrl ="/viewreceipt?receiptId = " +response.receiptId;
+                window.location.replace(receiptUrl);
+            } else {
+                Swal.fire("Push Notification", response.statusMessage, "error");
+            }
+        } catch (error) {
+            let errorMessage = error.responseText ? error.responseText : error.statusText;
+            Swal.fire("Push Transaction", errorMessage, "error");
+        }
+    };
+
+    var printRecept = async function (tranxnId) {
+        const result = await Swal.fire({
+            title: "Print Receipt",
+            text: "You are about to print the receipt for this transaction! Please, confirm you want to continue?",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Yes, Continue!",
+            cancelButtonText: "No, please cancel!",
+        });
+
+        if (!result.isConfirmed) {
+            Swal.fire("Cancelled", "Print receipt cancelled", "info");
+            return;
+        }
+
+        Swal.fire({
+            icon: 'info',
+            title: 'Please wait...',
+            allowEscapeKey: false,
+            allowOutsideClick: false,
+            showConfirmButton: false,
+            willOpen: () => {
+                Swal.showLoading();
+            },
+        });
+
+        var jsonData = JSON.stringify({ "transactionId": tranxnId });
+
+        try {
+            const response = await $.ajax({
+                url: '/printreceipt',
+                type: 'POST',
+                data: jsonData,
+                contentType: 'application/json',
+                dataType: 'json'
+            });
+
+            if (response.status === "Success") {
+                Swal.fire("Print Receipt", response.statusMessage, "success");
+                const transUrl = '/viewreceipt?receiptId=' + response.receipt.receiptID;
+                window.location.replace(transUrl);
+            } else {
+                Swal.fire("Print Receipt", response.statusMessage, "error");
+            }
+        } catch (error) {
+            let errorMessage = error.responseText ? error.responseText : error.statusText;
+            Swal.fire("Print Receipt", errorMessage, "error");
+        }
+    };
+
+    var retryAuthorization= async function (tranxnId) {
+        const result = await Swal.fire({
+            title: "Retry Authorization",
+            text: "You are about to retry Authorizing this transaction! Please, confirm you want to continue?",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Yes, Continue!",
+            cancelButtonText: "No, please cancel!",
+        });
+
+        if (!result.isConfirmed) {
+            Swal.fire("Cancelled", "Retry Authorization cancelled", "info");
+            return;
+        }
+
+        Swal.fire({
+            icon: 'info',
+            title: 'Please wait...',
+            allowEscapeKey: false,
+            allowOutsideClick: false,
+            showConfirmButton: false,
+            willOpen: () => {
+                Swal.showLoading();
+            },
+        });
+
+        var jsonData = JSON.stringify({ "transactionId": tranxnId });
+
+        try {
+            const response = await $.ajax({
+                url: '/retryauth',
+                type: 'POST',
+                data: jsonData,
+                contentType: 'application/json',
+                dataType: 'json'
+            });
+
+            if (response.status === "Success") {
+                Swal.fire("Retry Authorization", response.statusMessage, "success");
+                const transUrl = '/viewreceipt?receiptId=' + response.receipt.receiptID;
+                window.location.replace(transUrl);
+            } else {
+                Swal.fire("Retry Authorization", response.statusMessage, "error");
+            }
+        } catch (error) {
+            let errorMessage = error.responseText ? error.responseText : error.statusText;
+            Swal.fire("Retry Authorization", errorMessage, "error");
+        }
+    };
+
+    var getCollections = function () {
+
+        if (collectionList != null)
+            collectionList.destroy();
+
+        var actionUrl = '@Url.Action("GetCollections", "Collections", new { area = "Teller" })';//'/teller/Billings/GetBills',//
+        collectionList = $('#collections-table').DataTable({
+            "serverSide": true,
+            "processing": true,
+            "dom": '<"top"lfB>rtip',
+            buttons: [
+
+                {
+                    // extend: 'excelHtml5',
+                    // text: '<i class="fa fa-file-excel-o fa-lg" style="color:green"></i>',
+                    // className: 'btn btn-default',
+                    extend: 'excel',
+                    text: '<i class="fas fa-file-excel"></i> Excel', // Font Awesome icon
+                    titleAttr: 'Export as Excel',
+                    pageSize: 'LEGAL',
+                    orientation: 'landscape',
+                    exportOptions: {
+                        columns: [0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+                    }
+
+                },
+                {
+                    // extend: 'pdfHtml5',
+                    // text: '<i class="fa fa-file-pdf-o fa-lg" style="color:red"></i>',
+                    // className: 'btn btn-default',
+                    extend: 'pdf',
+                    text: '<i class="fas fa-file-pdf"></i> PDF', // Font Awesome icon
+                    titleAttr: 'Export as PDF',
+                    pageSize: 'LEGAL',
+                    orientation: 'landscape',
+                    exportOptions: {
+                        columns: [0,3, 4, 5, 6, 7, 8, 9, 10,11,12,13,14,15,16]
+                    }
+
+                }
+
+
+            ],
+
+            scrollX: true,
+            scrollCollapse: true,
+            "ajax": {
+                "url": actionUrl,
+                "type": 'POST',
+                // dataSrc: function (json) {
+                //     console.log('AJAX Response:', json); // Log the full AJAX response
+                //     return json.data; // Pass the `data` array to DataTable
+                // },
+                error: function (xhr, status, error) {
+                    console.error('AJAX Error:', {
+                        statusCode: xhr.status,
+                        statusText: status,
+                        errorMessage: error,
+                        responseText: xhr.responseText
+                    });
+
+                    // Display an alert or custom message
+                    alert('An error occurred while fetching data. Please try again later.');
+
+                    // Optional: You can parse the error and display it to users
+                    var errorDetails = xhr.responseText ? JSON.parse(xhr.responseText) : {};
+                    console.log('Parsed Error Details:', errorDetails);
+                }
+            },
+            fixedColumns: true,
+            "columns": [
+
+                { "data": "sNo", "title": "S.N", "searchable": false, "width": 50, "sortable": false },
+                {
+                    "data": null,
+                    "searchable": false,
+                    "sortable": false,
+                    "render": function (o) {
+                        if (o.isAuthorizer == 1) {
+                            var transUrl = `/viewtran?transId=${encodeURIComponent(o.transactionId)}`;
+                            return `<a href="${transUrl}" class="btn btn-info" id="viewTrans">View Tran</a>`;
+                        } else {
+                            return '';
+                        }
+                    }
+                }, 
+                {
+                    "data": null,
+                    "searchable": false,
+                    "sortable": false,
+                    "render": function (o) {
+
+                          if (o.isAuthorizer == 1) {
+                            if (o.isAuthorized == "Yes" && o.paymentPushed == "No") {
+
+                                var clickEvent = `pushPaymentNotification(${o.transactionId})`; // Use template literals for cleaner syntax
+                                return `<a href="#" onclick="${clickEvent}" class="btn btn-info" id="pushNote"> <i class="fas fa-bell"></i></a>`;
+                            }
+                            else if (o.isAuthorized == "Yes" && o.paymentPushed == "Yes") {
+
+                                var clickEvent = `printRecept(${o.transactionId})`; // Use template literals for cleaner syntax
+                                return `<a href="#" onclick="${clickEvent}" class="btn btn-info" id="btnPrintReceipt"> <i class="fas fa-print"></i></a>`;
+
+                            }
+                            else if (o.isAuthorized == "No" && o.paymentPushed == "No"){
+                                //<i class="fa-solid fa-rotate-right"></i>
+
+                                var clickEvent = `retryAuthorization(${o.transactionId})`; // Use template literals for cleaner syntax
+                                return `<a href="#" onclick="${clickEvent}" class="btn btn-info" id="btnRetry"> <i class="fas fa-sync fa-spin"></i></a>`;
+
+                                    //return '';
+
+                            }
+                             else {
+                                //<i class="fa-solid fa-rotate-right"></i>
+
+                                var clickEvent = `printRecept(${o.transactionId})`; // Use template literals for cleaner syntax
+                                return `<a href="#" onclick="${clickEvent}" class="btn btn-info" id="btnReceipt"> <i class="fas fa-arrows-rotate"></i></a>`;
+
+                                    //return '';
+
+                            }
+
+                        }
+                        else
+                        {
+                            if (o.isAuthorized == "Yes" && o.paymentPushed == "Yes") {
+
+                                var clickEvent = `printRecept(${o.transactionId})`; // Use template literals for cleaner syntax
+                                return `<a href="#" onclick="${clickEvent}" class="btn btn-info" id="btnPrintReceipt"> <i class="fas fa-print"></i></a>`;
+
+                            }
+                            else {
+                                
+                                var clickEvent = `retryAuthorization(${o.transactionId})`; // Use template literals for cleaner syntax
+                                return `<a href="#" onclick="${clickEvent}" class="btn btn-info" id="btnRetry"> <i class="fas fa-sync fa-spin"></i></a>`;
+
+                            }
+                        }
+
+
+
+                    }
+                },
+                { "data": "payerID", "title": "Payer ID", "searchable": true, "width": 100, "sortable": true },
+                { "data": "revenueCode", "title": "Revenue Code", "searchable": true, "width": 120 },
+                { "data": "agencyCode", "title": "Agency Code", "searchable": true, "width": 120 },
+                { "data": "appliedDate", "title": "Applied Date", "searchable": true, "width": 150 },
+                { "data": "billReferenceNo", "title": "Bill Reference", "searchable": true, "width": 120 },
+                { "data": "billAmount", "title": "Bill Amount", "searchable": false, "width": 100 },
+                { "data": "transactionAmount", "title": "Transaction Amount", "searchable": false, "width": 100 },
+                { "data": "dateCreated", "title": "Date Created", "searchable": false, "width": 100 },
+                { "data": "isAuthorized", "title": "Is Authorized?", "searchable": false, "width": 100 },
+                { "data": "dateAuthorized", "title": "Date Authorized", "searchable": false, "width": 100 },
+                { "data": "dateSuccessful", "title": "Date Successful", "searchable": false, "width": 100 }, 
+                { "data": "transactionStatus", "title": "Transaction Status", "searchable": false, "width": 100 },
+                { "data": "narration", "title": "Transaction Narration", "searchable": false, "width": 100 },
+                { "data": "createdBy", "title": "Posted By", "searchable": false, "width": 100 },
+                { "data": "authorizedBy", "title": "Authorized By", "searchable": false, "width": 100 },
+
+
+
+            ],
+
+
+            "lengthMenu": [[20, 25, 50, 100], [20, 25, 50, 100]],
+            initComplete: function (settings, json) {
+               // console.log('DataTable Initialized:', json); // Log the response used to initialize the table
+            }
+        });
+
+
+
+    }
+
+    $(function () { 
+        getCollections();
+
+    });
+
+</script>
+
+

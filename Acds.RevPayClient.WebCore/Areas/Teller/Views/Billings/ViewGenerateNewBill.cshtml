@@ -1,0 +1,483 @@
+﻿@{
+	@model BillViewModel
+	ViewData["Title"] = "Generate Payment Reference";
+	Layout = "_MenuLayout";
+}
+
+
+<style>
+	 
+ 
+	#agencySuggestion, #revenueSuggestion {
+		position: absolute;
+		z-index: 9999; /* Ensure it's on top */
+		max-height: 200px;
+		overflow-y: auto;
+		background: #fff;
+		border: 1px solid #ced4da;
+		width: 100%;
+		border-radius: 0.25rem;
+	}
+
+	.list-group-item {
+		cursor: pointer;
+	}
+
+		.list-group-item:hover {
+			background-color: #f8f9fa; /* Light gray on hover */
+		}
+ 
+	.hidden {
+		display: none;
+	}
+
+	.dropdown-visible {
+		display: block;
+	}
+
+	.custom-dropdown {
+		position: relative;
+		display: inline-block;
+		width: 100%;
+	}
+
+	.custom-dropdown-content {
+		display: none;
+		position: absolute;
+		background-color: white;
+		min-width: 100%;
+		box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+		z-index: 1;
+	}
+
+		.custom-dropdown-content input {
+			box-sizing: border-box;
+			width: 100%;
+			padding: 8px;
+			border: 1px solid #ccc;
+		}
+
+		.custom-dropdown-content select {
+			width: 100%;
+			height: 150px; /* Adjust as needed */
+			border: none;
+		}
+
+		.custom-dropdown-content option {
+			padding: 8px;
+		}
+
+		.custom-dropdown-content.show {
+			display: block;
+		}
+</style>
+<!-- begin #page-container -->
+@*<div id="page-container" class="fade page-sidebar-fixed page-header-fixed pt-1">*@
+
+	<!-- begin #content -->
+	<div id="content" class="content mt-4">
+		<!-- begin breadcrumb -->
+		<ol class="breadcrumb pull-right">
+		<li class="breadcrumb-item"><a href="/teller">Home</a></li>
+			<li class="breadcrumb-item active">Generate Payment Reference</li>
+		</ol>
+		<!-- end breadcrumb -->
+		<!-- begin row -->
+		<div class="row mt-5">
+		@*<div class="col-lg-1"></div>*@
+			<div class="col-lg-12 col-md-8 col-sm-8">
+				<!-- begin panel -->
+				<div class="panel panel-inverse" data-sortable-id="form-stuff-1">
+					<!-- begin panel-heading -->
+					<div class="panel-heading">
+						<div class="panel-heading-btn">
+						</div>
+						<h4 class="panel-title">Generate Payment Reference <small class="f-s-12 text-white">(where not available)</small></h4>
+					</div>
+					<!-- end panel-heading -->
+					<!-- begin panel-body -->
+					<div class="panel-body">
+
+
+
+					
+					<form id="bill-generation-form" action="/generatenewbill" method="post" >
+						@* @Html.AntiForgeryToken() *@
+						<input type="hidden" asp-for="RequestToken" />
+						<div class="row col-md-12 col-sm-12 col-lg-12">
+							<!-- Payer ID -->
+							<div class="col-sm-6">
+								<div class="form-group row m-b-15">
+									<label class="col-form-label col-md-3" style="text-align:right;">Payer-Id</label>
+									<div class="col-md-9">
+										<input class="form-control m-b-5" id="PayerId" name="PayerId" asp-for="PayerId" readonly />
+									</div>
+								</div>
+							</div>
+							
+
+
+						</div>
+						<!-- Payer ID -->
+						<div class="col-sm-6">
+							<div class="form-group row m-b-15">
+								<label class="col-form-label col-md-3" style="text-align:right;">Payer Type</label>
+								<div class="col-md-9">
+									<input class="form-control m-b-5" id="PayerType" name="PayerType" asp-for="PayerType" readonly />
+								</div>
+							</div>
+						</div>
+						<!-- Payer Name -->
+						<div class="col-sm-6">
+							<div class="form-group row m-b-15">
+								<label class="col-form-label col-md-3" style="text-align:right;">Payer Name</label>
+								<div class="col-md-9">
+									<input class="form-control m-b-5" id="payerName" name="payerName" asp-for="PayerName" readonly />
+								</div>
+							</div>
+						</div>
+						<div class="row  col-md-12 col-sm-12 col-lg-12">
+							
+							
+
+						</div>
+						<!-- Agency Code -->
+						<div class="col-sm-6">
+							<div class="form-group row m-b-15">
+								<label class="col-form-label col-md-3" style="text-align:right;">Agency Code</label>
+								<div class="col-md-9">
+									<div class="custom-dropdown">
+										<input type="text" id="searchAgencyCode" placeholder="Search by agency code..." autocomplete="off" class="form-control m-b-5">
+										<div id="agencySuggestion" class="list-group position-absolute w-100"></div>
+
+									</div>
+								</div>
+							</div>
+						</div>
+						<!-- Revenue Code -->
+						<div class="col-sm-6">
+							<div class="form-group row m-b-15">
+								<label class="col-form-label col-md-3" style="text-align:right;">Revenue Code</label>
+								<div class="col-md-9">
+									<div class="custom-dropdown" id="revenueSearch">
+										<div class="custom-revenue-dropdown-content">
+											<input type="text" id="searchRevenueCode" placeholder="Search by Revenue Code..." autocomplete="off" class="form-control m-b-5">
+											<div id="revenueSuggestion" class="list-group position-absolute w-100"></div>
+
+
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="row col-md-12 col-sm-12 col-lg-12">
+							
+
+						</div>
+						<!-- Bill Type -->
+						<div class="col-sm-6">
+							<div class="form-group row m-b-15">
+								<label class="col-form-label col-md-3" style="text-align:right;">Bill Type</label>
+								<div class="col-md-9">
+									<select name="billType" id="billType" class="form-control" asp-for="BillType" asp-items="Model.BillTypes" disabled>
+									</select>
+								</div>
+							</div>
+						</div>
+						<div class="row col-md-12 col-sm-12 col-lg-12">
+							
+
+						</div>
+						<!-- Currency -->
+						<div class="col-sm-6">
+							<div class="form-group row m-b-15">
+								<label class="col-form-label col-md-3" style="text-align:right;">Currency</label>
+								<div class="col-md-9">
+									<input type="text" class="form-control m-b-5" value="NGN" disabled id="Currency" name="Currency" />
+								</div>
+							</div>
+						</div>
+						<!-- Amount -->
+						<div class="col-sm-6">
+							<div class="form-group row m-b-15">
+								<label class="col-form-label col-md-3" style="text-align:right;">Amount</label>
+								<div class="col-md-9">
+									<input class="form-control m-b-5" placeholder="Enter An Amount" id="Amount" name="Amount" required />
+								</div>
+							</div>
+						</div>
+
+						<div class="row col-md-12 col-sm-12 col-lg-12">
+						 
+						
+						</div>
+
+						<!-- Applied Date -->
+						<div class="col-md-6 col-sm-6 col-lg-6">
+							<div class="form-group row m-b-15">
+								<label class="col-form-label col-md-3" style="text-align:right;">Applied Date</label>
+								<div class="col-md-9">
+									<input class="form-control m-b-5" placeholder="Enter Applied Date" id="AppliedDate" name="AppliedDate" required />
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6 col-sm-6 col-lg-6">
+						</div>
+						<div class="col-sm-2"></div>
+						<div class="form-group row m-b-0">
+							<label class="col-md-5 col-sm-4 col-form-label">&nbsp;</label>
+							<div class="col-md-7 col-sm-8">
+							 
+								<button type="button" class="btn btn-primary" style="background:seagreen;" id="generateNewBill" disabled>Generate Reference</button>
+							</div>
+						</div>
+					</form>
+
+					</div>
+					<!-- end panel-body -->
+
+				</div>
+				<!-- end panel -->
+			</div>
+			@*<div class="col-lg-1"></div>*@
+		</div>
+		<!-- end row -->
+	</div>
+	<!-- end #content -->
+	<!-- begin scroll to top btn -->
+	<a href="javascript:;" class="btn btn-icon btn-circle btn-success btn-scroll-to-top fade" data-click="scroll-top"><i class="fa fa-angle-up"></i></a>
+	<!-- end scroll to top btn -->
+@*</div>*@
+<!-- end page container -->
+
+<script src="../assets/plugins/jquery/jquery-3.6.0.min.js"></script>
+<script src="../assets/plugins/bootstrap-sweetalert/sweetalert.min.js"></script>
+ 
+<script>
+	document.addEventListener('DOMContentLoaded', function () {
+		const form = document.getElementById('bill-generation-form');
+		const generateButton = document.getElementById('generateNewBill');
+
+		function validateForm() {
+			let isValid = true;
+			const requiredFields = form.querySelectorAll('[required]');
+
+			requiredFields.forEach(field => {
+				if (!field.value.trim()) {
+					isValid = false;
+				}
+			});
+
+			generateButton.disabled = !isValid;
+		}
+
+		// Attach event listeners dynamically
+		form.addEventListener('input', validateForm);
+		form.addEventListener('change', validateForm);
+
+		// Initial validation
+		validateForm();
+	});
+</script>
+<script type="text/javascript">
+	const apiUrl = '/EbsRcm/GetBillTypes';
+	
+	function generateNewBill() {
+		try {
+			const billGenForm = document.getElementById('bill-generation-form');
+			const urlParams = new URLSearchParams(window.location.search);
+			const action = billGenForm.getAttribute('action');
+			let agencyCode = extractCode($("#searchAgencyCode").val());
+			let revenueCode = extractCode($("#searchRevenueCode").val());
+			let requestToken = $("#RequestToken").val();
+
+			var jsonData = {
+				"PayerId": urlParams.get('number').toString(),
+				"AgencyCode": agencyCode.toString(),
+				"RevenueCode": revenueCode.toString(),
+				"Amount": convertToDecimal($('#Amount').val()).toString(),
+				"AppliedDate": $('#AppliedDate').val(),
+				"Currency": $('#Currency').val(),
+				"BillType": $('#billType').val(),
+				"RequestToken": requestToken
+			}; 
+		
+			 $.ajax({
+				cache: false,
+				url: action,
+				type: 'POST',
+				contentType: 'application/json',
+				dataType: "json",
+				data: JSON.stringify(jsonData),
+				async: false, // Blocks execution until request completes
+				success: function (data, textStatus, jqXHR) {
+					if (data.status === "Success") {
+						window.location.replace(`/confirmbill?billRefNo=${data.billReferenceNo}`);
+					} else {
+						Swal.fire({
+							title: "Bill Generation",
+							text: data.statusMessage,
+							type: "error",
+							showOkButton: true,
+							okButtonClass: "btn-danger",
+						});
+
+					}
+				},
+				error: function (xhr, status, error) {
+					console.error('Error:', error);
+				}
+			});
+			
+			console.log("Bill generated:", response);
+		} catch (error) {
+			console.log("Error:", error);
+		}
+	}
+	function populateBillTypes() {
+		fetch(apiUrl, {
+			method: 'GET' 
+		})
+			.then(response => {
+				//console.log('Response status:', response.status);
+			//	console.log('Response headers:', response.headers);
+				if (!response.ok) {
+					throw new Error('Network response was not ok: ' + response.statusText);
+				}
+				return response.json();
+			})
+			.then(data => {
+				//console.log('API response data:', data);
+				const billTypeSelect = document.getElementById('billType');
+				billTypeSelect.innerHTML = ''; // Clear existing options
+
+				for (let i = 0; i < data.length; i++) {
+					const option = document.createElement('option');
+					// option.value = data[i].id;  // Use a unique identifier from the API response
+					option.textContent = data[i].type;  // Use a meaningful text from the API response
+					billTypeSelect.appendChild(option);
+				}
+
+
+				//console.log('Bill types loaded successfully!');
+			})
+			.catch(error => {
+				//console.error('There was a problem with the fetch operation:', error);
+				Swal.fire("Bill Generation", 'Error fetching bill types. Please try again later. ' + error, "error");
+			});
+	}
+	function extractCode(input) {
+		// Use regex to match the number at the beginning of the string
+		let match = input.match(/^\d+/);
+		return match ? parseInt(match[0], 10) : null; // Convert to number or return null if not found
+	}
+	function convertToDecimal(value) {
+		return parseFloat(value.replace(/,/g, ''));
+	}
+
+	document.querySelector('form').addEventListener('submit', function (e) {
+		const buttons = e.target.querySelectorAll('button[type="button"]');
+		buttons.forEach(button => button.disabled = true);
+	});
+	$(function () {
+
+		$("#generateNewBill").off("click").on("click", function (e) {
+			e.preventDefault(); // Prevent form from submitting
+			$('#generateNewBill').prop('disabled', true);
+			Swal.fire({
+				icon: 'info',
+				title: 'Please wait...',
+				allowEscapeKey: false,
+				allowOutsideClick: false,
+				showConfirmButton: false,
+				willOpen: () => {
+					Swal.showLoading();
+				},
+			});
+			generateNewBill();
+			$('#generateNewBill').prop('disabled', false);
+
+			return false;
+		});
+	 
+		$("#searchAgencyCode").on("keyup", function () {
+			let query = $(this).val();
+			if (query.length > 1) {  // Start suggesting after 2 characters
+				$.ajax({
+					url: "/EbsRcm/SearchAgencyCodes?search=" + query,
+					type: "GET",
+					success: function (data) {
+						$("#agencySuggestion").empty();
+						data.forEach(function (item) {
+							 
+							$("#agencySuggestion").append(
+								`<li class="list-group-item agency list-group-item-action">${item}</li>`
+							);
+						});
+
+						$(".agency").on("click", function () {
+							$("#searchAgencyCode").val($(this).text());
+							$("#agencySuggestion").empty();
+						});
+					},
+					error: function () {
+						console.log("Error fetching suggestions");
+					}
+				});
+			} else {
+				$("#agencySuggestion").empty();
+			}
+		});
+		$("#searchRevenueCode").on("keyup", function () {
+			let query = $(this).val();
+			let agencyCode = extractCode($("#searchAgencyCode").val());
+			if (query.length > 1) {  // Start suggesting after 2 characters
+				$.ajax({
+					url: "/EbsRcm/SearchRevenueCodes?agencyCode=" + agencyCode + "&revenue=" + query
+					,
+					type: "GET",
+					success: function (data) {
+						$("#revenueSuggestion").empty();
+						data.forEach(function (item) {
+
+							$("#revenueSuggestion").append(
+								`<li href="" class="list-group-item revenue list-group-item-action">${item.agencyOrcRevName}</li>`
+							);
+						});
+
+						$(".revenue").on("click", function () {
+							$("#searchRevenueCode").val($(this).text());
+							$("#revenueSuggestion").empty();
+						});
+					},
+					error: function () {
+						console.log("Error fetching suggestions");
+					}
+				});
+			} else {
+				$("#agencySuggestion").empty();
+			}
+		});
+		$("#Amount").on("keyup", function () {
+			let value = $(this).val().replace(/,/g, '');
+
+			if ($.isNumeric(value)) {
+				// Split integer and decimal parts
+				let parts = value.split(".");
+				let integerPart = parts[0];
+				let decimalPart = parts.length > 1 ? "." + parts[1] : "";
+
+				// Format integer part with commas
+				let formattedInt = Number(integerPart).toLocaleString();
+
+				// Combine with decimal part
+				$(this).val(formattedInt + decimalPart);
+			}
+
+		});
+
+		///populateBillTypes(); Amount
+
+	});
+
+</script>
